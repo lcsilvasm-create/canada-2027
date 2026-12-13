@@ -246,9 +246,9 @@ nav.tabs button[aria-current=true] svg { stroke-width: 2.4; }
 #folha { position: fixed; inset: 0; z-index: 2000; pointer-events: none; overflow: hidden; display: none; }
 #folha.on { display: block; }
 #folha > span { position: absolute; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px;
-  animation: folha-x .9s cubic-bezier(.55,.06,.35,1) both; }
+  animation: folha-x 1.8s cubic-bezier(.45,.05,.55,.95) both; }
 #folha svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(7,18,29,.28));
-  animation: folha-y .9s ease-in-out both; }
+  animation: folha-y 1.8s ease-in-out both; }
 #folha svg path { fill: #d52b1e; }
 #folha svg .veia { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 2.2; stroke-linecap: round; }
 @keyframes folha-x { from { transform: translateX(-12vw); } to { transform: translateX(112vw); } }
@@ -263,11 +263,11 @@ nav.tabs button[aria-current=true] svg { stroke-width: 2.4; }
 .view.f-entra { z-index: 1; background: var(--bg);
   -webkit-mask-image: linear-gradient(90deg, #000 47.5%, transparent 52.5%); mask-image: linear-gradient(90deg, #000 47.5%, transparent 52.5%);
   -webkit-mask-size: 220% 100%; mask-size: 220% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  animation: folha-rastro .9s cubic-bezier(.55,.06,.35,1) both; }
+  animation: folha-rastro 1.8s cubic-bezier(.45,.05,.55,.95) both; }
 #abertura.f-sai-ab {
   -webkit-mask-image: linear-gradient(90deg, transparent 47.5%, #000 52.5%); mask-image: linear-gradient(90deg, transparent 47.5%, #000 52.5%);
   -webkit-mask-size: 220% 100%; mask-size: 220% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  animation: folha-rastro .9s cubic-bezier(.55,.06,.35,1) both; }
+  animation: folha-rastro 1.8s cubic-bezier(.45,.05,.55,.95) both; }
 @keyframes folha-rastro { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { #folha { display: none !important; } }
 

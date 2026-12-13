@@ -79,7 +79,7 @@ function folhaPassa(entra, sai) {
   if (sai) sai.classList.add("f-sai");
   if (entra) entra.classList.add("f-entra");
   f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
-  folhaPassa.t = setTimeout(() => { f.classList.remove("on"); document.querySelectorAll(".f-entra,.f-sai").forEach(s => s.classList.remove("f-entra", "f-sai")); }, 1000);
+  folhaPassa.t = setTimeout(() => { f.classList.remove("on"); document.querySelectorAll(".f-entra,.f-sai").forEach(s => s.classList.remove("f-entra", "f-sai")); }, 1900);
 }
 window.folhaPassa = folhaPassa;
 function mostra(v) {
@@ -762,7 +762,7 @@ renderRoteiro(); renderGuia(); renderTransp(); renderTopo();
   let ja = false; try { ja = sessionStorage.getItem("abriu") === "1"; } catch (e) {}
   if (ja) { ab.hidden = true; return; }
   if (!diaHoje()) mostra("roteiro");
-  $("#comecar").onclick = () => { if (MOVE) { ab.classList.add("f-sai-ab"); folhaPassa(); setTimeout(() => { ab.hidden = true; ab.classList.remove("f-sai-ab"); }, 950); } else ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (e) {} mostra(diaHoje() ? "mapa" : "roteiro"); };
+  $("#comecar").onclick = () => { if (MOVE) { ab.classList.add("f-sai-ab"); folhaPassa(); setTimeout(() => { ab.hidden = true; ab.classList.remove("f-sai-ab"); }, 1850); } else ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (e) {} mostra(diaHoje() ? "mapa" : "roteiro"); };
 })();
 /* o que o modo Navegar (nav.js) usa daqui */
 window.__cb = { G, P, BY, esc, ls, PAL, stopsDoDia, numera, fmtKm, fmtMin, TILEJSON, GLYPHS, get tema() { return tema; }, get C() { return C; }, get dia() { return dia; }, get cidade() { return cidade; } };
