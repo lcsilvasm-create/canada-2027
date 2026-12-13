@@ -155,11 +155,14 @@ function desenhaDia() {
   P.filter(p => p.c === cidade).forEach(p => {
     const el = document.createElement("button");
     const n = numDia[p.id];
-    el.className = "pin " + (p.k === "a" ? "" : p.k) + (n == null ? " sm" : "") + (p.id === selId ? " sel" : "");
+    const ex = (d.x || []).includes(p.id) && !ids.includes(p.id);
+    el.className = "pin " + (p.k === "a" ? "" : p.k) + (ex ? " ex" : "") + (n == null ? " sm" : "") + (p.id === selId ? " sel" : "");
     el.textContent = n || "";
     el.setAttribute("aria-label", p.n);
     el.onclick = ev => { ev.stopPropagation(); abre(p.id); };
+    el.dataset.id = p.id;
     const mk = new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).addTo(map);
+    el.setAttribute("aria-label", p.n);
     mk._id = p.id; markers.push(mk);
   });
   const src = map.getSource && map.getSource("rota");
@@ -178,7 +181,10 @@ function desenhaDia() {
 function enquadra() {
   if (!map) return;
   const d = G.DIAS.find(x => x.n === dia), sd = stopsDoDia(d, cidade);
-  const pts = (sd ? sd.s : []).map(id => [BY[id].lon, BY[id].lat]);
+  let ids = sd ? sd.s : [];
+  const perto = ids.filter(id => BY[id].k !== "s");
+  if (perto.length > 1) ids = perto;
+  const pts = ids.map(id => [BY[id].lon, BY[id].lat]);
   if (pts.length > 1) {
     const b = pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));
     map.fitBounds(b, { padding: { top: 190, bottom: 70, left: 40, right: 60 }, maxZoom: 15.5, duration: 600 });
@@ -233,7 +239,7 @@ function renderTopo() {
 }
 
 /* ---------- ficha do lugar ---------- */
-function diasDoLugar(id) { return G.DIAS.filter(d => [...d.s, ...(d.s2 || []), ...(d.x || [])].includes(id)).map(d => "Dia " + d.n + " (" + d.lbl + ")"); }
+function diasDoLugar(id) { return G.DIAS.filter(d => [...d.s, ...(d.s2 || []), ...(d.x || [])].includes(id)).map(d => "Dia " + d.n + " (" + d.lbl + ")" + (![...d.s, ...(d.s2 || [])].includes(id) ? ", extra" : "")); }
 function abre(id, voa = true) {
   selId = id;
   const p = BY[id];
@@ -252,14 +258,20 @@ function abre(id, voa = true) {
     const [m, s] = r.legs[i - 1];
     return `<dt>Do ponto anterior do dia</dt><dd>${fmtKm(m)}, cerca de ${fmtMin(s)} ${r.m === "car" ? "de carro" : "a pé"}</dd>`;
   })();
+  const D = (window.DET || {})[id] || {};
+  const fato = (t, v) => v ? `<span><b>${t}</b>${esc(v)}</span>` : "";
   $("#sheetc").innerHTML =
     (f ? `<img class="ph" src="${esc(f.u)}" alt="${esc(p.n)}"><p class="credit">Foto: Wikimedia Commons, via Wikipedia</p>` : "") +
     `<div class="in"><p class="k">${esc(KIND[p.k])}</p><h2>${esc(p.n)}</h2>` +
     (ds.length ? `<p class="dias">${esc(ds.join(" · "))}</p>` : "") +
-    `<dl>${p.ver ? `<dt>O que ver</dt><dd>${esc(p.ver)}</dd>` : ""}<dt>História</dt><dd>${esc(p.h)}</dd>` +
+    `<div class="facts">${fato("Quanto custa", p.p)}${fato("Horário", p.hr)}${fato("Tempo sugerido", p.t)}</div>` +
+    (D.txt ? `<div class="txt">${D.txt.split("\n\n").map(x => `<p>${esc(x)}</p>`).join("")}</div>` : "") +
+    `<dl>` + (D.dest && D.dest.length ? `<dt>O que ver</dt><dd><ul class="dest">${D.dest.map(x => `<li>${esc(x)}</li>`).join("")}</ul></dd>` : p.ver ? `<dt>O que ver</dt><dd>${esc(p.ver)}</dd>` : "") +
+    `<dt>História</dt><dd>${esc(D.hist || p.h)}</dd>` +
     (p.end ? `<dt>Endereço</dt><dd>${esc(p.end)}</dd>` : "") + (p.cod ? `<dt>Reserva</dt><dd>${esc(p.cod)}</dd>` : "") +
-    (p.p ? `<dt>Quanto custa</dt><dd>${esc(p.p)}</dd>` : "") + (p.hr ? `<dt>Horário e dicas</dt><dd>${esc(p.hr)}</dd>` : "") +
-    (p.t ? `<dt>Tempo sugerido</dt><dd>${esc(p.t)}</dd>` : "") + leg + `</dl>` +
+    (D.como ? `<dt>Como chegar</dt><dd>${esc(D.como)}</dd>` : "") +
+    (D.dic ? `<dt>Dicas</dt><dd>${esc(D.dic)}</dd>` : "") + leg + `</dl>` +
+    (D.kid ? `<p class="kid"><b>Com criança:</b> ${esc(D.kid)}</p>` : "") +
     `<div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking" target="_blank" rel="noopener">Como chegar</a>` +
     `<button class="btn alt" id="zoomin">Ver de perto</button>` + (p.plan ? `<button class="btn alt" id="verplan">Planta do museu</button>` : "") + `</div>` +
     (p.plan ? `<div id="planbox"></div>` : "") + `</div>`;
@@ -335,6 +347,24 @@ function renderTransp() {
 }
 
 /* ---------- tempo + offline ---------- */
+function icone(c, s = 40) {
+  const sol = '<circle cx="24" cy="24" r="9" fill="#f5b400"/><g stroke="#f5b400" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g>';
+  const solp = '<circle cx="17" cy="17" r="7" fill="#f5b400"/><g stroke="#f5b400" stroke-width="2.5" stroke-linecap="round"><path d="M17 3v4M3 17h4M7 7l2.8 2.8M27 7l-2.8 2.8"/></g>';
+  const nuv = (y = 0, cor = "#9aa3ad") => `<path transform="translate(0 ${y})" d="M14 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8 8 0 0 0-1 18z" fill="${cor}"/>`;
+  const gotas = '<g stroke="#2f7fd6" stroke-width="2.6" stroke-linecap="round"><path d="M17 39l-2 5M25 39l-2 5M33 39l-2 5"/></g>';
+  const neve = '<g fill="#5aa9e6"><circle cx="16" cy="42" r="2.4"/><circle cx="24" cy="45" r="2.4"/><circle cx="32" cy="42" r="2.4"/></g>';
+  const raio = '<path d="M25 33l-5 8h5l-3 7 8-10h-5l3-5z" fill="#f5b400"/>';
+  const nev = '<g stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"><path d="M8 18h32M12 26h28M8 34h30"/></g>';
+  let g;
+  if (c === 0) g = sol;
+  else if (c <= 2) g = solp + nuv(4, "#b8c0c8");
+  else if (c === 3) g = nuv(0);
+  else if (c <= 48) g = nev;
+  else if (c <= 67 || (c >= 80 && c <= 82)) g = nuv(-4) + gotas;
+  else if (c <= 77 || c === 85 || c === 86) g = nuv(-4, "#a9b4bf") + neve;
+  else g = nuv(-6, "#7d8792") + raio;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${g}</svg>`;
+}
 const WMO = c => c === 0 ? "céu limpo" : c <= 2 ? "poucas nuvens" : c === 3 ? "nublado" : c <= 48 ? "neblina" : c <= 57 ? "garoa" : c <= 67 ? "chuva" : c <= 77 ? "neve" : c <= 82 ? "pancadas" : c <= 86 ? "neve forte" : "tempestade";
 async function atualizaTempo() {
   const ks = Object.keys(G.CIDADES);
@@ -354,8 +384,8 @@ function renderTempo() {
     Object.entries(G.CIDADES).map(([k, c]) => {
       const x = w && w.d[k];
       const cl = G.CLIMA[k];
-      return `<div class="card"><b>${esc(c.nome)}</b>` + (x && x.current ? `<div style="display:flex;gap:12px;align-items:center;margin-top:4px"><span class="big">${Math.round(x.current.temperature_2m)}°</span><span>${WMO(x.current.weather_code)}<br><span class="note">sensação ${Math.round(x.current.apparent_temperature)}° · vento ${Math.round(x.current.wind_speed_10m)} km/h</span></span></div>
-      <div class="wx">${x.daily.time.map((t, i) => { const dt = new Date(t + "T12:00"); return `<div>${dias[dt.getDay()]} ${dt.getDate()}<b>${Math.round(x.daily.temperature_2m_max[i])}° / ${Math.round(x.daily.temperature_2m_min[i])}°</b>${WMO(x.daily.weather_code[i])}${x.daily.snowfall_sum[i] > 0 ? `<br>neve ${x.daily.snowfall_sum[i]} cm` : ""}</div>`; }).join("")}</div>` : "") +
+      return `<div class="card"><b>${esc(c.nome)}</b>` + (x && x.current ? `<div class="now">${icone(x.current.weather_code, 52)}<span class="big">${Math.round(x.current.temperature_2m)}°</span><span>${WMO(x.current.weather_code)}<br><span class="note">sensação ${Math.round(x.current.apparent_temperature)}° · vento ${Math.round(x.current.wind_speed_10m)} km/h</span></span></div>
+      <div class="wx">${x.daily.time.map((t, i) => { const dt = new Date(t + "T12:00"); return `<div>${dias[dt.getDay()]} ${dt.getDate()}${icone(x.daily.weather_code[i], 34)}<b>${Math.round(x.daily.temperature_2m_max[i])}° / ${Math.round(x.daily.temperature_2m_min[i])}°</b>${WMO(x.daily.weather_code[i])}${x.daily.snowfall_sum[i] > 0 ? `<br>neve ${String(x.daily.snowfall_sum[i]).replace(".", ",")} cm` : ""}</div>`; }).join("")}</div>` : "") +
       `<p class="note">Média de março: máx. ${cl[0]} °C, mín. ${cl[1]} °C.</p></div>`;
     }).join("") +
     `<h2>Usar sem internet</h2><div class="card"><p>${ok ? "Último download completo: " + new Date(ok.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + " (" + ok.n + " arquivos)." : "Ainda não baixado. Com Wi-Fi, toque no botão: guarda o mapa das 4 cidades e dos passeios, as fotos, as rotas e a previsão."}</p>
