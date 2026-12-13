@@ -837,13 +837,13 @@ async function guardaFotos(passo) {
 
 /* ---------- partida ---------- */
 renderRoteiro(); renderGuia(); renderTransp(); renderCompras(); renderEventos(); renderTopo();
-/* abertura: aparece ao abrir o app; "Comece a viajar" leva ao roteiro (ou ao mapa, durante a viagem) */
+/* abertura: aparece ao abrir o app; "Comece a viajar" leva sempre ao roteiro, a página inicial */
 (() => {
   const ab = $("#abertura"); if (!ab) return;
   let ja = false; try { ja = sessionStorage.getItem("abriu") === "1"; } catch (e) {}
+  mostra("roteiro");
   if (ja) { ab.hidden = true; return; }
-  if (!diaHoje()) mostra("roteiro");
-  $("#comecar").onclick = () => { if (MOVE) { ab.classList.add("f-sai-ab"); folhaPassa(); setTimeout(() => { ab.hidden = true; ab.classList.remove("f-sai-ab"); }, 1850); } else ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (e) {} mostra(diaHoje() ? "mapa" : "roteiro"); };
+  $("#comecar").onclick = () => { if (MOVE) { ab.classList.add("f-sai-ab"); folhaPassa(); setTimeout(() => { ab.hidden = true; ab.classList.remove("f-sai-ab"); }, 1850); } else ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (e) {} mostra("roteiro"); };
 })();
 /* o que o modo Navegar (nav.js) usa daqui */
 window.__cb = { G, P, BY, esc, ls, PAL, stopsDoDia, numera, fmtKm, fmtMin, TILEJSON, GLYPHS, get tema() { return tema; }, get C() { return C; }, get dia() { return dia; }, get cidade() { return cidade; } };
