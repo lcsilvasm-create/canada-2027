@@ -574,7 +574,7 @@ function renderRoteiro() {
   const ks = Object.keys(G.CIDADES), hj = diaHoje();
   const chip = (id, num, cls = "") => `<button class="st" data-id="${id}" data-d="${chip.d}"><i class="${cls}">${esc(num)}</i>${esc(BY[id].n)}</button>`;
   $("#roteiro").innerHTML =
-    `<header class="dest-hero ig-foto">${imgIG("pais")}
+    `<header class="dest-hero ig-foto"><img class="so-neve" src="arte/skyline-dia.svg" alt="Skyline ilustrado com a CN Tower, o Parlamento, a Notre-Dame, a torre Olímpica e o Château Frontenac na neve"><img class="so-noite" src="arte/skyline-noite.svg" alt="O mesmo skyline à noite, com aurora boreal">
       <div class="dest-barra"><img class="logo so-neve" src="icons/logo-h-neve.svg" alt="iGuide Canada 2027"><img class="logo so-noite" src="icons/logo-h-noite.svg" alt="iGuide Canada 2027"><div class="cabbt">${btConf(" ig-tema--foto")}${btTema(" ig-tema--foto")}</div></div>
       <div><p class="rotulo">${G.DIAS.length} dias · ${ks.length} cidades · 2 a 14/mar</p><h1>Canadá</h1>
       <div class="fatos"><span>Capital Ottawa</span><span>CAD</span><span>Inglês · Francês</span></div></div>

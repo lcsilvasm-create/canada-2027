@@ -48,7 +48,7 @@ nav.tabs button[aria-current=true] svg { stroke-width: 2.4; }
 /* ---------- abertura ---------- */
 #abertura { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; overflow: hidden; background: var(--fundo); color: var(--tinta-foto); }
 #abertura[hidden] { display: none; }
-#abertura .ab-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 47% 50%; transform: scale(1.04); animation: ig-respira 14s ease-in-out infinite alternate; }
+#abertura .ab-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 47% 50%; transform: scale(1.04); opacity: .5; animation: ig-respira 14s ease-in-out infinite alternate; }
 #abertura::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, color-mix(in srgb, var(--veu-base) 86%, transparent) 0%, color-mix(in srgb, var(--veu-base) 62%, transparent) 30%, color-mix(in srgb, var(--veu-base) 18%, transparent) 46%, color-mix(in srgb, var(--veu-base) 55%, transparent) 60%, color-mix(in srgb, var(--veu-base) 90%, transparent) 76%, color-mix(in srgb, var(--veu-base) 95%, transparent) 100%); }
 #abertura .ab-tema { position: absolute; z-index: 2; top: calc(var(--st) + 14px); right: 20px; }
@@ -151,7 +151,8 @@ nav.tabs button[aria-current=true] svg { stroke-width: 2.4; }
 #v-roteiro .pg { padding: 0 0 32px; max-width: none; }
 .dest-hero { min-height: calc(var(--st) + 330px); display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--st) + 14px) 20px 22px; }
 .dest-hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--veu-base) 45%, transparent) 0%, transparent 30%, var(--veu) 100%); }
-.dest-hero img { object-position: 50% 40%; }
+.dest-hero img { object-position: 50% 30%; }
+.dest-hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--veu-base) 35%, transparent) 0%, transparent 22%, transparent 50%, color-mix(in srgb, var(--veu-base) 55%, transparent) 75%, var(--veu) 100%) !important; }
 .dest-barra { display: flex; align-items: center; justify-content: space-between; }
 .dest-barra .logo { height: 40px; width: auto; display: block; }
 .dest-hero h1 { margin: 8px 0 12px; font: 900 88px/.88 var(--display); letter-spacing: -.01em; text-transform: uppercase; text-shadow: var(--sombra-texto); }
