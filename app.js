@@ -434,7 +434,8 @@ function renderTopo() {
   const d = G.DIAS.find(x => x.n === dia);
   const r = ls.get(chaveR(dia, cidade), null);
   const g = linkGoogleDia(dia, cidade);
-  $("#dayinfo").innerHTML = `<p><b>${esc(d.t)}</b><br><small>${r ? (r.m === "car" ? "De carro " : "A pé ") + fmtKm(r.dist) + " · " + fmtMin(r.dur) + " de deslocamento" : "Rota aproximada (linha tracejada) até calcular com internet"}</small></p>${(stopsDoDia(d, cidade) || { s: [] }).s.length > 1 ? `<button class="navg" id="navg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 18.5-7.5-4.2-7.5 4.2z"/></svg>Navegar</button>` : ""}${g ? `<a class="go" href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a>` : ""}`;
+  $("#dayinfo").innerHTML = `<p><b>${esc(d.t)}</b><br><small>${r ? (r.m === "car" ? "De carro " : "A pé ") + fmtKm(r.dist) + " · " + fmtMin(r.dur) + " de deslocamento" : "Rota aproximada (linha tracejada) até calcular com internet"}</small></p>${(stopsDoDia(d, cidade) || { s: [] }).s.length > 1 ? `<button class="navg" id="navg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 18.5-7.5-4.2-7.5 4.2z"/></svg>Navegar</button>` : ""}${ruasDoDia(d, cidade).map(k => `<button class="go rr" data-rr="${k}" title="${esc(G.RUAS[k].n)}">Rua a rua</button>`).join("")}${g ? `<a class="go" href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a>` : ""}`;
+  document.querySelectorAll("#dayinfo [data-rr]").forEach(b => b.onclick = () => abreRua(b.dataset.rr));
   const nb = $("#navg"); if (nb) nb.onclick = () => window.navegar && window.navegar({ dia, cidade });
   const on = document.querySelector("#dayrow .chip[aria-pressed=true]");
   if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
@@ -506,10 +507,20 @@ async function svgPlanta(u) {
 let zoomPl = 1;
 async function abrePlanta(k) {
   const pl = G.PLANTAS[k]; if (!pl || !pl.svg) return;
+  abreSvg(pl.n, pl.svg);
+}
+/* rua a rua: mapas ilustrados de cada região, oferecidos nos dias em que ela é visitada */
+function ruasDoDia(d, c) {
+  const R = G.RUAS || {}, ids = [...d.s, ...(d.s2 || []), ...(d.x || [])];
+  return Object.keys(R).filter(k => (c ? R[k].c === c : (R[k].c === d.c || R[k].c === d.c2)) &&
+    ids.some(id => { const p = BY[id]; return p && p.k !== "h" && p.lat >= R[k].b[0] && p.lat <= R[k].b[2] && p.lon >= R[k].b[1] && p.lon <= R[k].b[3]; }));
+}
+function abreRua(k) { const r = (G.RUAS || {})[k]; if (r) abreSvg("Rua a rua · " + r.n, r.svg); }
+async function abreSvg(titulo, url) {
   const v = $("#viewer");
-  v.querySelector("h2").textContent = pl.n;
+  v.querySelector("h2").textContent = titulo;
   const box = v.querySelector(".vbody");
-  box.innerHTML = `<div class="vin">${await svgPlanta(pl.svg)}</div>`;
+  box.innerHTML = `<div class="vin">${await svgPlanta(url)}</div>`;
   zoomPl = 1; aplicaZoom();
   v.hidden = false; box.scrollTop = 0; box.scrollLeft = 0;
 }
@@ -577,11 +588,14 @@ function renderRoteiro() {
         <p class="sub">${esc(d.lbl)} · ${esc(d.t)}${hj === d.n ? " · <b>hoje</b>" : ""}</p>
         ${tr ? `<p class="sub"><b>${esc(tr[1])}</b> · ${esc(tr[2])}</p>` : ""}
         <p class="txt">${esc(d.d)}</p>
+        ${eventosDoDia(d.n).length ? `<button class="evchip" data-ev="1">${eventosDoDia(d.n).map(e => esc(e.t) + " · " + esc(e.hr.split("·").pop().trim())).join(" | ")}</button>` : ""}
         <div class="stops">${uniq(d.s).map(id => chip(id, n1[id], n1[id] === "H" ? "h" : "")).join("")}${uniq(d.s2 || []).map(id => chip(id, n2[id], n2[id] === "H" ? "h" : "")).join("")}${ext.map(id => chip(id, "+", "x")).join("")}</div>
-        <div class="acts"><button class="btn alt" data-vd="${d.n}">Ver o dia no mapa</button>${d.s.length > 1 ? `<button class="btn" data-nv="${d.n}">Navegar</button>` : ""}</div>
+        <div class="acts"><button class="btn alt" data-vd="${d.n}">Ver o dia no mapa</button>${d.s.length > 1 ? `<button class="btn" data-nv="${d.n}">Navegar</button>` : ""}${ruasDoDia(d).map(k => `<button class="btn alt rrb" data-rr="${k}">Rua a rua: ${esc(G.RUAS[k].n)}</button>`).join("")}</div>
       </div></article>`;
     }).join("") + `</div>`;
   document.querySelectorAll("#roteiro [data-vd]").forEach(b => b.onclick = () => { dia = +b.dataset.vd; cidade = G.DIAS.find(x => x.n === dia).c; ls.set("dia", dia); mostra("mapa"); desenhaDia(); enquadra(); });
+  document.querySelectorAll("#roteiro [data-ev]").forEach(b => b.onclick = () => { mostra("eventos"); $("#v-eventos").scrollTop = 0; });
+  document.querySelectorAll("#roteiro [data-rr]").forEach(b => b.onclick = () => abreRua(b.dataset.rr));
   document.querySelectorAll("#roteiro [data-nv]").forEach(b => b.onclick = () => { const n = +b.dataset.nv; window.navegar && window.navegar({ dia: n, cidade: G.DIAS.find(x => x.n === n).c }); });
   document.querySelectorAll("#roteiro .st").forEach(b => b.onclick = () => { dia = +b.dataset.d; cidade = BY[b.dataset.id].c; mostra("mapa"); desenhaDia(); abre(b.dataset.id); });
   document.querySelectorAll("#roteiro .tile").forEach(b => b.onclick = () => { mostra("guia"); guiaShow && guiaShow(+b.dataset.g); $("#v-guia").scrollTop = 0; });
@@ -609,13 +623,14 @@ function renderGuia() {
       <div class="card"><b>Março, em média</b><p>Máxima por volta de ${cl[0]} °C e mínima por volta de ${cl[1]} °C. Neve ainda é comum.</p></div>
       <h3>Bairros</h3><ul class="list">${c.bairros.map(([a, b]) => `<li><b>${esc(a)}</b><br>${esc(b)}</li>`).join("")}</ul>
       <h3>Dicas</h3><ul class="list">${c.dicas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${Object.keys(G.RUAS || {}).filter(r => G.RUAS[r].c === k).map(r => `<h3>Rua a rua · ${esc(G.RUAS[r].n)}</h3><p class="note">${diasDaCidade(k).filter(d => ruasDoDia(d, k).includes(r)).map(d => "Dia " + d.n).join(", ") || ""}. Toque para abrir em tela cheia e ampliar.</p><button class="plthumb" data-rr="${r}"><span class="svgbox" data-svg="${esc(G.RUAS[r].svg)}"></span></button>`).join("")}
       <h3>Lugares</h3><ul class="list">${P.filter(p => p.c === k).map(p => `<li><button class="st" data-id="${p.id}">${esc(p.n)}</button> <span class="note">${esc(p.p || KIND[p.k])}</span></li>`).join("")}</ul>`;
     } else {
       h = `<p class="lead">Plantas ilustradas: toque para abrir em tela cheia e ampliar.</p>` + Object.entries(G.PLANTAS).map(([k, pl]) => `<button class="plthumb" data-k="${k}"><span class="svgbox" data-svg="${esc(pl.svg)}"></span></button>`).join("");
     }
     $("#gbody").innerHTML = h;
     document.querySelectorAll("#gbody .svgbox").forEach(async el => { el.innerHTML = await svgPlanta(el.dataset.svg); });
-    document.querySelectorAll("#gbody .plthumb").forEach(b => b.onclick = () => abrePlanta(b.dataset.k));
+    document.querySelectorAll("#gbody .plthumb").forEach(b => b.onclick = () => b.dataset.rr ? abreRua(b.dataset.rr) : abrePlanta(b.dataset.k));
     document.querySelectorAll("#gbody .st").forEach(b => b.onclick = () => { mostra("mapa"); abre(b.dataset.id); });
   };
   document.querySelectorAll("#gseg .chip").forEach(b => b.onclick = () => show(+b.dataset.g));
@@ -646,6 +661,29 @@ function renderCompras() {
       (it.id && BY[it.id] ? `<div class="acts"><button class="btn alt" data-cid="${it.id}">Ver no mapa</button></div>` : "") + `</div>`).join("") : "").join("") +
     `<p class="note">Horários conferidos em dezembro de 2026 nos sites dos shoppings e lojas; podem mudar em março.</p>`;
   document.querySelectorAll("#compras [data-cid]").forEach(b => b.onclick = () => { mostra("mapa"); abre(b.dataset.cid); });
+}
+
+/* ---------- eventos ---------- */
+const mapsQ = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+function eventosDoDia(n) { return ((G.EVENTOS || {}).itens || []).filter(e => e.dia === n && !e.conf); }
+function renderEventos() {
+  const E = G.EVENTOS; if (!E) return;
+  const card = e => `<div class="card ev" id="ev-${e.dia}-${encodeURIComponent(e.t).slice(0, 12)}"><p class="note">${esc(e.tipo)}${e.conf ? " · a confirmar" : ""}</p><b>${esc(e.t)}</b>
+    <p class="evq"><span>${esc(e.hr)}</span> · ${esc(e.onde)}</p><p>${esc(e.ver)}</p>` +
+    (e.como ? `<h3>Como chegar</h3><p>${esc(e.como)}</p>` : "") + (e.dica ? `<h3>Dica</h3><p>${esc(e.dica)}</p>` : "") +
+    `<div class="acts">${e.id && BY[e.id] ? `<button class="btn alt" data-cid="${e.id}">Ver no mapa</button>` : `<a class="btn alt" href="${esc(mapsQ(e.q || e.onde))}" target="_blank" rel="noopener">Abrir no Google Maps</a>`}${e.link ? `<a class="btn alt" href="${esc(e.link)}" target="_blank" rel="noopener">Site oficial</a>` : ""}</div></div>`;
+  let h = `${cabPg("Eventos")}<p class="lead">Jogos de hóquei, programas grátis e o que acontece em cada cidade nos dias em que vocês estão lá. Nada é obrigatório.</p>
+    <div class="card">${E.geral.map(([t, x]) => `<p><b>${esc(t)}</b><br>${esc(x)}</p>`).join("")}</div>`;
+  Object.entries(G.CIDADES).forEach(([k, c]) => {
+    const its = E.itens.filter(e => e.c === k).sort((a, b) => a.dia - b.dia);
+    h += `<h2>${esc(c.nome)} <small class="note">${esc(c.datas)}</small></h2>`;
+    let ult = 0;
+    its.forEach(e => { if (e.dia !== ult) { const d = G.DIAS.find(x => x.n === e.dia); h += `<p class="evdia">Dia ${e.dia} · ${esc(d ? d.lbl : "")}</p>`; ult = e.dia; } h += card(e); });
+    (E.sempre[k] || []).forEach(([t, x, id]) => { h += `<div class="card"><p class="note">Todos os dias</p><b>${esc(t)}</b><p>${esc(x)}</p>${id && BY[id] ? `<div class="acts"><button class="btn alt" data-cid="${id}">Ver no mapa</button></div>` : ""}</div>`; });
+  });
+  h += `<h2>Fica de fora</h2><ul class="list">${E.fora.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="note">Datas e horários pesquisados em dezembro de 2026 nos sites das ligas, dos times e dos organizadores. Os marcados «a confirmar» ainda não têm data oficial para 2027.</p>`;
+  $("#eventos").innerHTML = h;
+  document.querySelectorAll("#eventos [data-cid]").forEach(b => b.onclick = () => { mostra("mapa"); abre(b.dataset.cid); });
 }
 
 /* ---------- tempo + offline ---------- */
@@ -772,7 +810,7 @@ async function guardaFotos(passo) {
 }
 
 /* ---------- partida ---------- */
-renderRoteiro(); renderGuia(); renderTransp(); renderCompras(); renderTopo();
+renderRoteiro(); renderGuia(); renderTransp(); renderCompras(); renderEventos(); renderTopo();
 /* abertura: aparece ao abrir o app; "Comece a viajar" leva ao roteiro (ou ao mapa, durante a viagem) */
 (() => {
   const ab = $("#abertura"); if (!ab) return;
