@@ -2,6 +2,7 @@
 <html lang="pt-BR" data-theme="neve">
 <head>
 <meta charset="utf-8">
+<script>if(window.navigator.standalone)document.documentElement.classList.add("ios-app")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iGuide Canada 2027 · Canadá de bolso</title>
 <meta name="theme-color" content="#f6f8fa">
@@ -19,14 +20,17 @@
  --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow:hidden}
+/* iOS, app na tela de início com barra translúcida: o WebKit sobe os elementos fixos pela altura da área do topo e deixa uma faixa vazia embaixo; esticar o documento por essa altura corrige */
+@media all and (display-mode: standalone){html{min-height:calc(100% + env(safe-area-inset-top,0px))}}
+html.ios-app{min-height:calc(100% + env(safe-area-inset-top,0px))}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit}
 h1,h2,h3{line-height:1.1;margin:0}
-.view{position:absolute;inset:0 0 calc(62px + var(--sb)) 0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding-top:var(--st)}
+.view{position:fixed;inset:0 0 calc(56px + var(--sb)) 0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding-top:var(--st)}
 .view.on{display:block}
 #v-mapa{overflow:hidden;padding-top:0}
 #map{position:absolute;inset:0}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;height:calc(62px + var(--sb));padding-bottom:var(--sb);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);z-index:30}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;height:calc(56px + var(--sb));padding-bottom:var(--sb);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);z-index:30}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;letter-spacing:-.2px;min-width:0;color:var(--mute)}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button[aria-current=true]{color:var(--red)}
@@ -91,7 +95,7 @@ nav.tabs button[aria-current=true]{color:var(--red)}
 </section>
 
 <style>
-#sheet{position:fixed;left:0;right:0;bottom:calc(62px + var(--sb));max-height:72vh;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.2);z-index:20;transform:translateY(110%);transition:transform .25s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#sheet{position:fixed;left:0;right:0;bottom:calc(56px + var(--sb));max-height:72vh;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.2);z-index:20;transform:translateY(110%);transition:transform .25s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #sheet.on{transform:none}
 #sheet .grab{position:sticky;top:0;display:flex;justify-content:center;padding:8px 0 2px;background:var(--bg);z-index:1}
 #sheet .grab span{width:40px;height:5px;border-radius:3px;background:var(--line)}
