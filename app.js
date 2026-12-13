@@ -274,7 +274,8 @@ function atualizaMuseus() {
   const pl = G.PLANTAS[k], sel = andarSel[k] ?? andarRua(k);
   el.hidden = false; tx.hidden = false;
   const [lv, txt, cs] = pl.andares[sel];
-  tx.innerHTML = `<span class="sw" style="background:${esc(cs[0])}"></span><div><b>${esc(pl.n)} · ${esc(lv)}</b><br>${esc(txt)}<br><small>Prédio com contorno preto = área do andar escolhido. Esquema aproximado; confira o mapa na entrada.</small></div>`;
+  tx.innerHTML = `<span class="sw" style="background:${esc(cs[0])}"></span><div><b>${esc(pl.n)} · ${esc(lv)}</b><br>${esc(txt)}<br><small>Esquema aproximado; confira o mapa na entrada.</small><br><button class="lnk" id="andar-pl">Ver planta ilustrada</button></div>`;
+  $("#andar-pl").onclick = () => abrePlanta(k);
   el.innerHTML = `<p>${esc(pl.n.replace(/\s*\(.*\)/, ""))}</p>` + pl.andares.map(([lv], i) => `<button data-i="${i}" aria-pressed="${i === sel}">${esc(lv.replace(" (rua)", "").replace(" (abaixo)", ""))}</button>`).join("");
   el.querySelectorAll("button").forEach(b => b.onclick = () => { andarSel[k] = +b.dataset.i; pintaMuseus(); atualizaMuseus(); });
 }
@@ -423,12 +424,12 @@ function abre(id, voa = true) {
     (D.dic ? `<dt>Dicas</dt><dd>${esc(D.dic)}</dd>` : "") + leg + `</dl>` +
     (D.kid ? `<p class="kid"><b>Com criança:</b> ${esc(D.kid)}</p>` : "") +
     `<div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking" target="_blank" rel="noopener">Como chegar</a>` +
-    `<button class="btn alt" id="zoomin">Ver de perto</button>` + (p.plan ? `<button class="btn alt" id="vermapa">Andares no mapa</button><button class="btn alt" id="verplan">Planta em lista</button>` : "") + `</div>` +
-    (p.plan ? `<div id="planbox"></div>` : "") + `</div>`;
+    `<button class="btn alt" id="zoomin">Ver de perto</button>` + (p.plan ? `<button class="btn alt" id="verplan">Planta ilustrada</button><button class="btn alt" id="vermapa">Andares no mapa</button>` : "") + `</div>` +
+    `</div>`;
   $("#sheet").classList.add("on"); $("#sheet").scrollTop = 0;
   $("#zoomin").onclick = () => map && map.flyTo({ center: [p.lon, p.lat], zoom: 17.5, offset: [0, -140] });
   if (p.plan) $("#vermapa").onclick = () => mostraAndares(p.plan, true);
-  if (p.plan) $("#verplan").onclick = () => { $("#planbox").innerHTML = planta(p.plan); $("#planbox").scrollIntoView({ behavior: "smooth" }); };
+  if (p.plan) $("#verplan").onclick = () => abrePlanta(p.plan);
 }
 function galeria(id, p, f) {
   const FT = (window.FOTOS || {})[id] || [];
@@ -444,6 +445,25 @@ if (map) map.on("click", e => {
   fechaSheet();
 });
 
+const SVGC = {};
+async function svgPlanta(u) {
+  if (SVGC[u]) return SVGC[u];
+  try { const t = await (await fetch(u)).text(); if (t.startsWith("<svg")) return (SVGC[u] = t); } catch (e) {}
+  return `<p class="note">A planta não carregou. Abra uma vez com internet.</p>`;
+}
+let zoomPl = 1;
+async function abrePlanta(k) {
+  const pl = G.PLANTAS[k]; if (!pl || !pl.svg) return;
+  const v = $("#viewer");
+  v.querySelector("h2").textContent = pl.n;
+  const box = v.querySelector(".vbody");
+  box.innerHTML = `<div class="vin">${await svgPlanta(pl.svg)}</div>`;
+  zoomPl = 1; aplicaZoom();
+  v.hidden = false; box.scrollTop = 0; box.scrollLeft = 0;
+}
+function aplicaZoom() { const i = $("#viewer .vin"); if (i) i.style.width = (zoomPl * 100) + "%"; $("#vz").textContent = zoomPl === 1 ? "Ampliar" : zoomPl === 2 ? "Ampliar mais" : "Tamanho normal"; }
+$("#vz").onclick = () => { zoomPl = zoomPl >= 3 ? 1 : zoomPl + 1; aplicaZoom(); };
+$("#vx").onclick = () => { $("#viewer").hidden = true; };
 function planta(id) {
   const pl = G.PLANTAS[id];
   return `<h3 style="margin-top:16px">${esc(pl.n)}: andar por andar</h3><div class="plan">` +
@@ -487,9 +507,11 @@ function renderGuia() {
       <h3>Dicas</h3><ul class="list">${c.dicas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <h3>Lugares</h3><ul class="list">${P.filter(p => p.c === k).map(p => `<li><button class="st" data-id="${p.id}">${esc(p.n)}</button> <span class="note">${esc(p.p || KIND[p.k])}</span></li>`).join("")}</ul>`;
     } else {
-      h = Object.keys(G.PLANTAS).map(planta).join("");
+      h = `<p class="lead">Plantas ilustradas: toque para abrir em tela cheia e ampliar.</p>` + Object.entries(G.PLANTAS).map(([k, pl]) => `<button class="plthumb" data-k="${k}"><span class="svgbox" data-svg="${esc(pl.svg)}"></span></button>`).join("");
     }
     $("#gbody").innerHTML = h;
+    document.querySelectorAll("#gbody .svgbox").forEach(async el => { el.innerHTML = await svgPlanta(el.dataset.svg); });
+    document.querySelectorAll("#gbody .plthumb").forEach(b => b.onclick = () => abrePlanta(b.dataset.k));
     document.querySelectorAll("#gbody .st").forEach(b => b.onclick = () => { mostra("mapa"); abre(b.dataset.id); });
   };
   document.querySelectorAll("#gseg .chip").forEach(b => b.onclick = () => show(+b.dataset.g));

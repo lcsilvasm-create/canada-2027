@@ -81,7 +81,7 @@ nav.tabs button[aria-current=true]{color:var(--red)}
     <div class="row daybar" id="dayrow"></div>
     <div class="dayinfo" id="dayinfo"></div>
   </div>
-  <button id="btn-transp" class="tbtn" aria-pressed="true" aria-label="Mostrar ou esconder metrô, bonde e ônibus"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>Linhas</button>
+  <button id="btn-transp" class="tbtn" aria-pressed="true" aria-label="Mostrar ou esconder metrô, bonde e ônibus"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>Transporte público</button>
   <div id="andares" hidden></div>
   <div id="andar-txt" hidden></div>
 </section>
@@ -160,6 +160,22 @@ nav.tabs button[aria-current=true]{color:var(--red)}
 <section class="view" id="v-transp" aria-label="Transporte"><div class="pg" id="transp"></div></section>
 <section class="view" id="v-tempo" aria-label="Tempo e offline"><div class="pg" id="tempo"></div></section>
 
+<div id="viewer" hidden role="dialog" aria-label="Planta ilustrada do museu">
+  <div class="vtop"><h2></h2><button id="vz" class="btn alt">Ampliar</button><button id="vx" class="x2" aria-label="Fechar">×</button></div>
+  <div class="vbody"></div>
+</div>
+<style>
+#viewer{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;padding-top:var(--st)}
+#viewer[hidden]{display:none}
+#viewer .vtop{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-bottom:1px solid #e6e2dc;color:#1c1d20}
+#viewer h2{flex:1;font:700 18px/1.2 Georgia,serif;margin:0}
+#viewer .x2{width:40px;height:40px;border-radius:20px;background:#f0ede8;font-size:24px;color:#1c1d20}
+#viewer .vbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(20px + var(--sb))}
+#viewer .vin svg{display:block;width:100%;height:auto}
+.plthumb{display:block;width:100%;margin:10px 0 18px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left}
+.plthumb svg{display:block;width:100%;height:auto}
+.lnk{color:var(--red);font-weight:700;font-size:13px;padding:4px 0 0;text-decoration:underline}
+</style>
 <nav class="tabs" id="tabs">
  <button data-v="mapa" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
  <button data-v="roteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Roteiro</button>
@@ -176,6 +192,7 @@ nav.tabs button[aria-current=true]{color:var(--red)}
 <script src="det-quebec.js"></script>
 <script src="det-montreal.js"></script>
 <script src="fotos.js"></script>
+<script src="plantas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
