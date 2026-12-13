@@ -524,10 +524,10 @@ function planta(id) {
 /* ---------- fotos e peças do iGuide ---------- */
 const FOTO_IG = {
   pais: ["fotos/ig/ottawa-parlamento.jpg", "Parlamento do Canadá em Ottawa sob neve", "Andre Forget", "CC0", "https://commons.wikimedia.org/wiki/File:Canada150_at_Parliament_Hill_in_December_2017_(25185231738).jpg"],
-  toronto: ["fotos/ig/toronto-skyline-gelo.jpg", "Skyline de Toronto visto da ilha Algonquin, com o lago congelado", "Dillan Payne", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_from_Algonquin_Island,_February_28_2026_(05)_(cropped).jpg"],
-  ottawa: ["fotos/ig/ottawa-canal-rideau.jpg", "Patinadores no canal Rideau congelado, em Ottawa", "Nairg", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Winterlude_Rideau_Canal.JPG"],
+  toronto: ["fotos/ig/toronto-skyline-gelo.jpg", "Skyline de Toronto visto da ilha Algonquin, com o lago congelado", "Dillan Payne", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_from_Algonquin_Island,_February_28_2026_(05)_(cropped).jpg", "6% 50%"],
+  ottawa: ["fotos/ig/ottawa-parlamento-inverno.jpg", "Bloco Central e a Biblioteca do Parlamento, em Ottawa, no inverno", "Matti Blume", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Parliament_Hill_(DSC04317).jpg", "50% 50%"],
   quebec: ["fotos/ig/quebec-frontenac-rio.jpg", "Château Frontenac e o rio São Lourenço no inverno", "MikeDicaire", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_et_le_fleuve_en_hiver.jpg"],
-  montreal: ["fotos/ig/montreal-mont-royal.jpg", "Centro de Montreal visto do belvedere Kondiaronk, no Mont Royal, com neve", "Wilfredo Rodríguez (Wilfredor)", "CC0", "https://commons.wikimedia.org/wiki/File:Kondiaronk_Belvedere,_Montreal_city,_Canada.jpg"]
+  montreal: ["fotos/ig/montreal-notre-dame-inverno.jpg", "Basílica de Notre-Dame de Montreal numa noite de janeiro, com neve na Place d'Armes", "Pierre5018", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Basilique_Notre-Dame_de_Montr%C3%A9al,_ext%C3%A9rieur_04.jpg", "55% 12%"]
 };
 FOTO_IG.abertura = ["fotos/ig/quebec-frontenac-entardecer.jpg", "Château Frontenac depois de um dia de chuva congelante", "Wilfredo Rodríguez (Wilfredor)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_after_a_freezing_rain_day_in_Quebec_city.jpg"];
 /* créditos das fotos: as licenças pedem autor e licença; ficam juntos no fim da aba Tempo, fora das telas */
@@ -539,7 +539,8 @@ function creditosFotos() {
   return `<details class="card creditos"><summary>Créditos das fotos (${li.length})</summary><p class="note">Fotos do Wikimedia Commons, usadas conforme a licença de cada uma.</p><ul>${li.join("")}</ul></details>`;
 }
 const PROV = { toronto: "Ontário", ottawa: "Ontário", quebec: "Quebec", montreal: "Quebec" };
-const imgIG = (k, extra = "") => `<img src="${FOTO_IG[k][0]}" alt="${esc(FOTO_IG[k][1])}" ${extra}>`;
+/* 6º campo: enquadramento (object-position) para o marco da cidade não sair do recorte vertical */
+const imgIG = (k, extra = "") => `<img src="${FOTO_IG[k][0]}" alt="${esc(FOTO_IG[k][1])}"${FOTO_IG[k][5] ? ` style="object-position:${FOTO_IG[k][5]}"` : ""} ${extra}>`;
 const LUA = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 const btTema = (x = "") => `<button class="ig-tema${x}" type="button" data-tema aria-label="${tema === "noite" ? "Ativar modo dia" : "Ativar modo noturno"}"><svg class="so-neve" viewBox="0 0 24 24" aria-hidden="true">${LUA}</svg><svg class="so-noite" viewBox="0 0 24 24" aria-hidden="true">${SOL}</svg></button>`;
 const cabPg = t => `<div class="pgcab"><h1>${t}</h1>${btTema()}</div>`;
