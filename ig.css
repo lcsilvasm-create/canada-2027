@@ -242,6 +242,18 @@ nav.tabs button[aria-current=true] svg { stroke-width: 2.4; }
 #nav .nv-passos[hidden] { display: none; }
 #nav .nv-passos .btn { min-height: 40px; font-size: 14px; padding: 0 10px; }
 #nav .nv-cred { font-size: 11px; color: var(--tinta-suave); margin: 0; }
+#nav .nv-puxa { align-self: center; width: 72px; height: 22px; margin: -8px 0 -4px; padding: 0; border: 0; background: none; display: grid; place-items: center; color: var(--tinta-suave); cursor: pointer; }
+#nav .nv-puxa svg { width: 28px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+#nav .nv-base.min .nv-puxa svg { transform: rotate(180deg); }
+#nav .nv-base.min { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 14px calc(var(--sb) + 10px); border-radius: 22px 22px 0 0; }
+#nav .nv-base.min .nv-puxa { flex-basis: 100%; margin: -2px 0 0; height: 20px; }
+#nav .nv-base.min .nv-dest { flex: 1; min-width: 0; }
+#nav .nv-base.min .nv-dest b { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#nav .nv-base.min .nv-troca, #nav .nv-base.min .rotulo, #nav .nv-base.min .nv-passos, #nav .nv-base.min .nv-acoes, #nav .nv-base.min .nv-cred, #nav .nv-base.min .nv-nums div:nth-child(3) { display: none; }
+#nav .nv-base.min .nv-nums { display: flex; gap: 6px; }
+#nav .nv-base.min .nv-nums div { padding: 5px 10px; text-align: center; }
+#nav .nv-base.min .nv-nums b { font-size: 19px; }
+#nav .nv-base.min .nv-nums span { font-size: 11px; }
 .eu { width: 34px; height: 34px; border-radius: 50%; background: #0a5a72; border: 4px solid #fff; box-shadow: 0 0 0 8px rgba(10,90,114,.25), 0 3px 10px rgba(0,0,0,.35); display: grid; place-items: center; }
 .eu svg { width: 18px; height: 18px; fill: #fff; }
 

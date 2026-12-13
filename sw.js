@@ -1,4 +1,4 @@
-const CORE = "core-v13";
+const CORE = "core-v14";
 const FOTOS = "fotos-v3";
 const LIB = ["https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js", "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"];
 const FILES = ["./", "index.html", "ig.css", "nav.js", "fonts/BigShouldersDisplay-Var.woff2", "fonts/InstrumentSans-Var.woff2", "fonts/InstrumentSerif-Regular.woff2", "fonts/InstrumentSerif-Italic.woff2", "icons/logo-neve.svg", "icons/logo-noite.svg", "icons/logo-h-neve.svg", "icons/logo-h-noite.svg", "app.js", "data.js", "extra-toronto.js", "det-toronto.js", "det-ottawa.js", "det-quebec.js", "det-montreal.js", "fotos.js", "plantas.js", "compras.js", "ruas.js", "eventos.js", "ruas/tor-harbour.svg", "ruas/tor-centro.svg", "ruas/ottawa.svg", "ruas/quebec.svg", "ruas/montreal.svg", "plantas/rom.svg", "plantas/ago.svg", "plantas/ngc.svg", "plantas/mbam.svg", "dados/transit-toronto.json", "dados/transit-ottawa.json", "dados/transit-quebec.json", "dados/transit-montreal.json", "dados/museus-mapa.json", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];

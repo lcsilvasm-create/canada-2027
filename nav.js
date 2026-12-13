@@ -197,6 +197,14 @@ function fecha() {
 }
 $("#nv-fim").onclick = fecha;
 window.fechaNav = () => { if (st) fecha(); };
+/* painel de baixo: reduzir para uma linha com o destino e quanto falta */
+function painelMin(m) {
+  $(".nv-base").classList.toggle("min", m);
+  const b = $("#nv-puxa"); b.setAttribute("aria-expanded", String(!m)); b.setAttribute("aria-label", m ? "Mostrar o painel completo" : "Reduzir painel");
+  try { localStorage.setItem("nvmin", m ? "1" : "0"); } catch (e) {}
+}
+try { painelMin(localStorage.getItem("nvmin") === "1"); } catch (e) {}
+$("#nv-puxa").onclick = () => { painelMin(!$(".nv-base").classList.contains("min")); if (st && st.seguir && st.pos) setTimeout(() => $("#nv-centro").click(), 60); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && st) pede(); });
 async function pede() { try { if ("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) {} }
 
