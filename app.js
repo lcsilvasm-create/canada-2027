@@ -90,7 +90,14 @@ function mostra(v) {
   if (v !== "mapa") fechaSheet();
   if (v === "mapa" && map) setTimeout(() => map.resize(), 50);
   if (v === "tempo") renderTempo();
+  if (v === "conf") { renderConf(); novo.scrollTop = 0; }
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-conf]"); if (!b) return;
+  const ab = $("#abertura"); if (ab && !ab.hidden) { ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (x) {} }
+  if (window.fechaNav) window.fechaNav();
+  mostra("conf");
+});
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => mostra(b.dataset.v));
 
 /* ---------- estilo próprio do mapa ---------- */
@@ -556,7 +563,9 @@ const PROV = { toronto: "Ontário", ottawa: "Ontário", quebec: "Quebec", montre
 const imgIG = (k, extra = "") => `<img src="${FOTO_IG[k][0]}" alt="${esc(FOTO_IG[k][1])}"${FOTO_IG[k][5] ? ` style="object-position:${FOTO_IG[k][5]}"` : ""} ${extra}>`;
 const LUA = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 const btTema = (x = "") => `<button class="ig-tema${x}" type="button" data-tema aria-label="${tema === "noite" ? "Ativar modo dia" : "Ativar modo noturno"}"><svg class="so-neve" viewBox="0 0 24 24" aria-hidden="true">${LUA}</svg><svg class="so-noite" viewBox="0 0 24 24" aria-hidden="true">${SOL}</svg></button>`;
-const cabPg = t => `<div class="pgcab"><h1>${t}</h1>${btTema()}</div>`;
+const ENGR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+const btConf = (x = "") => `<button class="ig-tema${x}" type="button" data-conf aria-label="Configurações">${ENGR}</button>`;
+const cabPg = t => `<div class="pgcab"><h1>${t}</h1><div class="cabbt">${t === "Configurações" ? "" : btConf()}${btTema()}</div></div>`;
 const IC_TREM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>';
 function numera(ids) { const r = {}; let i = 0; ids.forEach(id => { if (r[id] == null) r[id] = BY[id].k === "h" ? "H" : String(++i); }); return r; }
 
@@ -566,7 +575,7 @@ function renderRoteiro() {
   const chip = (id, num, cls = "") => `<button class="st" data-id="${id}" data-d="${chip.d}"><i class="${cls}">${esc(num)}</i>${esc(BY[id].n)}</button>`;
   $("#roteiro").innerHTML =
     `<header class="dest-hero ig-foto">${imgIG("pais")}
-      <div class="dest-barra"><img class="logo so-neve" src="icons/logo-h-neve.svg" alt="iGuide Canada 2027"><img class="logo so-noite" src="icons/logo-h-noite.svg" alt="iGuide Canada 2027">${btTema(" ig-tema--foto")}</div>
+      <div class="dest-barra"><img class="logo so-neve" src="icons/logo-h-neve.svg" alt="iGuide Canada 2027"><img class="logo so-noite" src="icons/logo-h-noite.svg" alt="iGuide Canada 2027"><div class="cabbt">${btConf(" ig-tema--foto")}${btTema(" ig-tema--foto")}</div></div>
       <div><p class="rotulo">${G.DIAS.length} dias · ${ks.length} cidades · 2 a 14/mar</p><h1>Canadá</h1>
       <div class="fatos"><span>Capital Ottawa</span><span>CAD</span><span>Inglês · Francês</span></div></div>
     </header>
@@ -718,7 +727,7 @@ async function atualizaTempo() {
   } catch (e) { return false; }
 }
 function renderTempo() {
-  const w = ls.get("tempo", null), ok = ls.get("offline3", null);
+  const w = ls.get("tempo", null);
   const dias = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   $("#tempo").innerHTML = `${cabPg("Tempo")}<p class="lead">${w ? "Atualizado em " + new Date(w.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + (navigator.onLine ? "" : " · sem internet, mostrando o último") : "Abra com internet para carregar a previsão."}</p>` +
     Object.entries(G.CIDADES).map(([k, c]) => {
@@ -728,15 +737,25 @@ function renderTempo() {
       <div class="wx">${x.daily.time.map((t, i) => { const dt = new Date(t + "T12:00"); return `<div>${dias[dt.getDay()]} ${dt.getDate()}${icone(x.daily.weather_code[i], 34)}<b>${Math.round(x.daily.temperature_2m_max[i])}° / ${Math.round(x.daily.temperature_2m_min[i])}°</b>${WMO(x.daily.weather_code[i])}${x.daily.snowfall_sum[i] > 0 ? `<br>neve ${String(x.daily.snowfall_sum[i]).replace(".", ",")} cm` : ""}</div>`; }).join("")}</div>` : "") +
       `<p class="note">Média de março: máx. ${cl[0]} °C, mín. ${cl[1]} °C.</p></div>`;
     }).join("") +
-    `<h2>Usar sem internet</h2><div class="card"><p>${ok ? "Último download completo: " + new Date(ok.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + " (" + ok.n + " arquivos)." : "Ainda não baixado. Com Wi-Fi, toque no botão: guarda o mapa das 4 cidades e dos passeios, as fotos, as rotas e a previsão."}</p>
+    `<p class="note">Previsão: Open-Meteo. Para guardar a previsão e os mapas sem internet, use a engrenagem (Configurações) no alto da tela.</p>`;
+}
+
+/* ---------- configurações ---------- */
+function renderConf() {
+  const ok = ls.get("offline3", null);
+  $("#conf").innerHTML = `${cabPg("Configurações")}
+    <h2>Usar sem internet</h2><div class="card"><p>${ok ? "Último download completo: " + new Date(ok.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + " (" + ok.n + " arquivos)." : "Ainda não baixado. Com Wi-Fi, toque no botão: guarda o mapa das 4 cidades e dos passeios, as fotos, as rotas e a previsão."}</p>
     <div class="bar"><i id="pbar"></i></div><p class="note" id="pmsg"></p>
     <button class="btn" id="baixar">${ok ? "Atualizar dados offline" : "Baixar para offline"}</button></div>
-    <div class="card"><b>Dados pessoais da viagem</b><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens e voos)." : "Ainda não carregados neste aparelho."}</p>
-    <p class="note">No app instalado na tela de início, copie o link pessoal (o que termina em #dados=…) e cole aqui.</p>
+    <h2>Dados pessoais da viagem</h2><div class="card"><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens, códigos de reserva e voos)." : "Ainda não carregados neste aparelho."}</p>
+    <p class="note">Copie o link pessoal (o que termina em #dados=…) e cole aqui.</p>
     <input id="linkdados" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link pessoal" style="width:100%;box-sizing:border-box;min-height:44px;margin:4px 0 10px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:transparent;color:inherit">
     <button class="btn" id="colardados">${PRIV ? "Substituir dados" : "Guardar dados"}</button><p class="note" id="dmsg"></p></div>
-    <p class="note">Previsão: Open-Meteo. Mapa: OpenFreeMap e OpenStreetMap. Rotas: OSRM (routing.openstreetmap.de). Fotos: Wikimedia Commons (autor e licença em "Créditos das fotos", abaixo). Linhas e paradas: OpenStreetMap; confira horários no app da empresa local.</p>` + creditosFotos();
+    <h2>Aparência</h2><div class="card"><p>Modo ${tema === "noite" ? "noturno" : "dia"} ligado.</p><button class="btn alt" type="button" id="conftema">${tema === "noite" ? "Usar modo dia" : "Usar modo noturno"}</button></div>
+    <h2>Instalar no iPhone</h2><div class="card"><p>No Safari, abra <b>lcsilvasm-create.github.io/canada-2027</b>, toque em ••• › Compartilhar › Adicionar à Tela de Início, com <b>Abrir como App Web</b> ligado.</p><p class="note">Versão nova do app: abra com internet, feche e abra de novo.</p></div>
+    <h2>Créditos</h2><p class="note">Previsão: Open-Meteo. Mapa: OpenFreeMap e OpenStreetMap. Rotas: OSRM (routing.openstreetmap.de). Fotos: Wikimedia Commons (autor e licença em "Créditos das fotos", abaixo). Linhas e paradas: OpenStreetMap; confira horários no app da empresa local.</p>` + creditosFotos();
   $("#baixar").onclick = baixarTudo;
+  $("#conftema").onclick = () => { trocaTema(); renderConf(); };
   $("#colardados").onclick = () => {
     if (importarPrivado($("#linkdados").value.trim())) { $("#dmsg").textContent = "Guardado. Recarregando…"; setTimeout(() => location.reload(), 700); }
     else $("#dmsg").textContent = "Esse texto não parece o link pessoal. Ele termina com #dados= seguido de letras e números.";

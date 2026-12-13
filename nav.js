@@ -196,6 +196,7 @@ function fecha() {
   st = null;
 }
 $("#nv-fim").onclick = fecha;
+window.fechaNav = () => { if (st) fecha(); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && st) pede(); });
 async function pede() { try { if ("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) {} }
 
