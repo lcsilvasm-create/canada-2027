@@ -70,8 +70,22 @@ let cidade = (G.DIAS.find(d => d.n === dia) || G.DIAS[0]).c;
 let selId = null;
 
 /* ---------- abas ---------- */
+const MOVE = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* transição: uma folha de bordo cruza a tela e a tela nova entra no rastro dela */
+function folhaPassa(entra, sai) {
+  const f = $("#folha"); if (!f || !MOVE) return;
+  clearTimeout(folhaPassa.t);
+  document.querySelectorAll(".f-entra,.f-sai").forEach(s => s.classList.remove("f-entra", "f-sai"));
+  if (sai) sai.classList.add("f-sai");
+  if (entra) entra.classList.add("f-entra");
+  f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
+  folhaPassa.t = setTimeout(() => { f.classList.remove("on"); document.querySelectorAll(".f-entra,.f-sai").forEach(s => s.classList.remove("f-entra", "f-sai")); }, 1000);
+}
+window.folhaPassa = folhaPassa;
 function mostra(v) {
+  const velho = document.querySelector(".view.on"), novo = $("#v-" + v);
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  if (velho && novo && velho !== novo) folhaPassa(novo, velho);
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v));
   if (v !== "mapa") fechaSheet();
   if (v === "mapa" && map) setTimeout(() => map.resize(), 50);
@@ -83,9 +97,9 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => mostra(
 /* paleta iGuide: Dia (neve) e Noite */
 const PAL = {
   neve: { land: "#f3f5f7", water: "#bcdcea", park: "#e1ebe2", bld: "#e4e9ee", road: "#ffffff", major: "#e2eaf1", casing: "#cfd9e2", text: "#34485c", halo: "#f3f5f7", rail: "#b4c3d1", wtext: "#0a5a72", poi: "#5c6f82",
-          foot: "#d52b1e", car: "#0a5a72", rcase: "#ffffff" },
+          foot: "#7a2fe0", car: "#c0179e", rcase: "#ffffff" },
   noite: { land: "#0f1e2d", water: "#1d3d57", park: "#13291f", bld: "#16293b", road: "#1f3548", major: "#2a4157", casing: "#0a1622", text: "#a9bccd", halo: "#0f1e2d", rail: "#3a5670", wtext: "#8fd6ea", poi: "#8aa0b4",
-           foot: "#ff6b5e", car: "#8fd6ea", rcase: "#0b1a2a" }
+           foot: "#b48cff", car: "#ef6fd2", rcase: "#0b1a2a" }
 };
 let tema = document.documentElement.getAttribute("data-theme") === "noite" ? "noite" : "neve";
 let C = PAL[tema];
@@ -469,9 +483,9 @@ function abre(id, voa = true) {
 }
 function galeria(id, p, f) {
   const FT = (window.FOTOS || {})[id] || [];
-  if (!FT.length) return f ? `<img class="ph" src="${esc(f.u)}" alt="${esc(p.n)}"><p class="credit">Foto: Wikimedia Commons, via Wikipedia</p>` : "";
+  if (!FT.length) return f ? `<img class="ph" src="${esc(f.u)}" alt="${esc(p.n)}">` : "";
   return `<div class="gal" id="gal">${FT.map((x, i) => `<figure><img src="${esc(x.f)}" alt="${esc(p.n)}, foto ${i + 1}" ${i ? 'loading="lazy"' : ""}>` +
-    `<figcaption>${FT.length > 1 ? `<b>${i + 1}/${FT.length}</b> · ` : ""}Foto: ${esc(x.a)} · ${esc(x.l)} · <a href="${esc(x.s)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`).join("")}</div>`;
+    `${FT.length > 1 ? `<span class="gnum">${i + 1}/${FT.length}</span>` : ""}</figure>`).join("")}</div>`;
 }
 function fechaSheet() { $("#sheet").classList.remove("on"); selId = null; markers.forEach(m => m.getElement().classList.remove("sel")); }
 $("#sheetx").onclick = fechaSheet;
@@ -515,9 +529,17 @@ const FOTO_IG = {
   quebec: ["fotos/ig/quebec-frontenac-rio.jpg", "Château Frontenac e o rio São Lourenço no inverno", "MikeDicaire", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_et_le_fleuve_en_hiver.jpg"],
   montreal: ["fotos/ig/montreal-mont-royal.jpg", "Centro de Montreal visto do belvedere Kondiaronk, no Mont Royal, com neve", "Wilfredo Rodríguez (Wilfredor)", "CC0", "https://commons.wikimedia.org/wiki/File:Kondiaronk_Belvedere,_Montreal_city,_Canada.jpg"]
 };
+FOTO_IG.abertura = ["fotos/ig/quebec-frontenac-entardecer.jpg", "Château Frontenac depois de um dia de chuva congelante", "Wilfredo Rodríguez (Wilfredor)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_after_a_freezing_rain_day_in_Quebec_city.jpg"];
+/* créditos das fotos: as licenças pedem autor e licença; ficam juntos no fim da aba Tempo, fora das telas */
+function creditosFotos() {
+  const vistos = new Set(), li = [];
+  const add = (nome, a_, l, s) => { if (!s || vistos.has(s)) return; vistos.add(s); li.push(`<li><b>${esc(nome)}</b>: ${esc(a_)} · ${esc(l)} · <a href="${esc(s)}" target="_blank" rel="noopener">Commons</a></li>`); };
+  Object.values(FOTO_IG).forEach(x => add(x[1], x[2], x[3], x[4]));
+  Object.entries(window.FOTOS || {}).forEach(([id, fs]) => fs.forEach(x => add((BY[id] || {}).n || id, x.a, x.l, x.s)));
+  return `<details class="card creditos"><summary>Créditos das fotos (${li.length})</summary><p class="note">Fotos do Wikimedia Commons, usadas conforme a licença de cada uma.</p><ul>${li.join("")}</ul></details>`;
+}
 const PROV = { toronto: "Ontário", ottawa: "Ontário", quebec: "Quebec", montreal: "Quebec" };
 const imgIG = (k, extra = "") => `<img src="${FOTO_IG[k][0]}" alt="${esc(FOTO_IG[k][1])}" ${extra}>`;
-const credIG = k => `Foto: ${esc(FOTO_IG[k][2])} · ${esc(FOTO_IG[k][3])} · <a href="${esc(FOTO_IG[k][4])}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
 const LUA = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 const btTema = (x = "") => `<button class="ig-tema${x}" type="button" data-tema aria-label="${tema === "noite" ? "Ativar modo dia" : "Ativar modo noturno"}"><svg class="so-neve" viewBox="0 0 24 24" aria-hidden="true">${LUA}</svg><svg class="so-noite" viewBox="0 0 24 24" aria-hidden="true">${SOL}</svg></button>`;
 const cabPg = t => `<div class="pgcab"><h1>${t}</h1>${btTema()}</div>`;
@@ -537,7 +559,6 @@ function renderRoteiro() {
     <div class="dest-corpo">
       <div class="cab"><h2>Seu roteiro</h2><span>${esc(G.CIDADES[ks[0]].nome)} → ${esc(G.CIDADES[ks[ks.length - 1]].nome)}</span></div>
       <div class="grade">${ks.map((k, i) => `<button class="tile ig-foto" data-g="${i + 1}">${imgIG(k, 'loading="lazy"')}<span class="num">${String(i + 1).padStart(2, "0")}</span><span><span class="rotulo">${esc(PROV[k] || "")}</span><b>${esc(G.CIDADES[k].nome)}</b><small>${esc(G.CIDADES[k].datas)}</small></span></button>`).join("")}</div>
-      <p class="cred">${ks.map(k => credIG(k)).join("<br>")}<br>${credIG("pais")}</p>
       <div class="cab" style="margin-top:26px"><h2>De trem</h2><span>VIA Rail</span></div>
       <ul class="trens card" style="padding:4px 14px">${G.TRENS.map(t => `<li><span class="ic">${IC_TREM}</span><div><b>${esc(t[0])} · ${esc(t[1])}</b><span>${esc(t[2])}</span></div></li>`).join("")}</ul>
       <p class="note">Cheguem 30 min antes; o embarque fecha alguns minutos antes da partida.</p>
@@ -581,7 +602,7 @@ function renderGuia() {
     } else if (i <= keys.length) {
       const k = keys[i - 1], c = G.CIDADES[k], cl = G.CLIMA[k];
       h = `<header class="cid-hero ig-foto">${FOTO_IG[k] ? imgIG(k) : ""}<p class="rotulo">${String(i).padStart(2, "0")} · ${esc(PROV[k] || "")} · ${esc(c.datas)}</p><h2>${esc(c.nome)}</h2><div class="fatos"><span>${diasDaCidade(k).length} dias</span><span>Março ~${cl[0]}° / ${cl[1]}°</span></div></header>
-      ${FOTO_IG[k] ? `<p class="cred" style="margin-top:-8px">${credIG(k)}</p>` : ""}<p class="cid-resumo">${esc(c.resumo)}</p>
+      <p class="cid-resumo">${esc(c.resumo)}</p>
       <div class="card"><b>Março, em média</b><p>Máxima por volta de ${cl[0]} °C e mínima por volta de ${cl[1]} °C. Neve ainda é comum.</p></div>
       <h3>Bairros</h3><ul class="list">${c.bairros.map(([a, b]) => `<li><b>${esc(a)}</b><br>${esc(b)}</li>`).join("")}</ul>
       <h3>Dicas</h3><ul class="list">${c.dicas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -642,7 +663,7 @@ async function atualizaTempo() {
   } catch (e) { return false; }
 }
 function renderTempo() {
-  const w = ls.get("tempo", null), ok = ls.get("offline", null);
+  const w = ls.get("tempo", null), ok = ls.get("offline3", null);
   const dias = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   $("#tempo").innerHTML = `${cabPg("Tempo")}<p class="lead">${w ? "Atualizado em " + new Date(w.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + (navigator.onLine ? "" : " · sem internet, mostrando o último") : "Abra com internet para carregar a previsão."}</p>` +
     Object.entries(G.CIDADES).map(([k, c]) => {
@@ -656,7 +677,7 @@ function renderTempo() {
     <div class="bar"><i id="pbar"></i></div><p class="note" id="pmsg"></p>
     <button class="btn" id="baixar">${ok ? "Atualizar dados offline" : "Baixar para offline"}</button></div>
     <div class="card"><b>Dados pessoais da viagem</b><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens e voos)." : "Ainda não carregados. Abra o link pessoal que recebeu no Claude."}</p></div>
-    <p class="note">Previsão: Open-Meteo. Mapa: OpenFreeMap e OpenStreetMap. Rotas: OSRM (routing.openstreetmap.de). Fotos: Wikimedia Commons (autor e licença em cada foto). Linhas e paradas: OpenStreetMap; confira horários no app da empresa local.</p>`;
+    <p class="note">Previsão: Open-Meteo. Mapa: OpenFreeMap e OpenStreetMap. Rotas: OSRM (routing.openstreetmap.de). Fotos: Wikimedia Commons (autor e licença em "Créditos das fotos", abaixo). Linhas e paradas: OpenStreetMap; confira horários no app da empresa local.</p>` + creditosFotos();
   $("#baixar").onclick = baixarTudo;
 }
 
@@ -707,7 +728,7 @@ async function baixarTudo() {
     for (const d of G.DIAS) for (const c of [d.c, d.c2]) { if (c) { await calculaRota(d.n, c); } passo(); }
     msg("Atualizando a previsão do tempo…");
     await atualizaTempo(); passo();
-    ls.set("offline", { t: Date.now(), n: feitos });
+    ls.set("offline3", { t: Date.now(), n: feitos });
     let est = "";
     try { const q = await navigator.storage.estimate(); est = ` Ocupa cerca de ${Math.round(q.usage / 1048576)} MB.`; } catch (e) {}
     bar(1); msg(`Pronto.${falhas ? " " + falhas + " itens falharam; toque de novo mais tarde para completar." : ""}${est}`);
@@ -720,7 +741,7 @@ async function baixarTudo() {
 const listaFotos = () => [...Object.values(window.FOTOS || {}).flat().map(x => x.f), ...Object.values(FOTO_IG).map(x => x[0])];
 async function guardaFotos(passo) {
   if (!("caches" in window)) return 0;
-  const c = await caches.open("fotos-v2"), fs = listaFotos();
+  const c = await caches.open("fotos-v3"), fs = listaFotos();
   let i = 0, novas = 0;
   const base = new URL(".", location.href).href;
   await Promise.all(Array.from({ length: 4 }, async () => {
@@ -741,7 +762,7 @@ renderRoteiro(); renderGuia(); renderTransp(); renderTopo();
   let ja = false; try { ja = sessionStorage.getItem("abriu") === "1"; } catch (e) {}
   if (ja) { ab.hidden = true; return; }
   if (!diaHoje()) mostra("roteiro");
-  $("#comecar").onclick = () => { ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (e) {} mostra(diaHoje() ? "mapa" : "roteiro"); };
+  $("#comecar").onclick = () => { if (MOVE) { ab.classList.add("f-sai-ab"); folhaPassa(); setTimeout(() => { ab.hidden = true; ab.classList.remove("f-sai-ab"); }, 950); } else ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (e) {} mostra(diaHoje() ? "mapa" : "roteiro"); };
 })();
 /* o que o modo Navegar (nav.js) usa daqui */
 window.__cb = { G, P, BY, esc, ls, PAL, stopsDoDia, numera, fmtKm, fmtMin, TILEJSON, GLYPHS, get tema() { return tema; }, get C() { return C; }, get dia() { return dia; }, get cidade() { return cidade; } };

@@ -241,3 +241,40 @@ nav.tabs button[aria-current=true] svg { stroke-width: 2.4; }
 #nav .nv-cred { font-size: 11px; color: var(--tinta-suave); margin: 0; }
 .eu { width: 34px; height: 34px; border-radius: 50%; background: #0a5a72; border: 4px solid #fff; box-shadow: 0 0 0 8px rgba(10,90,114,.25), 0 3px 10px rgba(0,0,0,.35); display: grid; place-items: center; }
 .eu svg { width: 18px; height: 18px; fill: #fff; }
+
+/* ---------- transição: folha de bordo ---------- */
+#folha { position: fixed; inset: 0; z-index: 2000; pointer-events: none; overflow: hidden; display: none; }
+#folha.on { display: block; }
+#folha > span { position: absolute; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px;
+  animation: folha-x .9s cubic-bezier(.55,.06,.35,1) both; }
+#folha svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(7,18,29,.28));
+  animation: folha-y .9s ease-in-out both; }
+#folha svg path { fill: #d52b1e; }
+#folha svg .veia { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 2.2; stroke-linecap: round; }
+@keyframes folha-x { from { transform: translateX(-12vw); } to { transform: translateX(112vw); } }
+@keyframes folha-y {
+  0%   { transform: translateY(30vh) rotate(-35deg) scale(.9); }
+  30%  { transform: translateY(44vh) rotate(40deg)  scale(1.05); }
+  60%  { transform: translateY(36vh) rotate(140deg) scale(1); }
+  100% { transform: translateY(52vh) rotate(250deg) scale(.85); }
+}
+/* a tela nova aparece no rastro da folha, por cima da antiga */
+.view.f-sai { display: block; z-index: 0; }
+.view.f-entra { z-index: 1; background: var(--bg);
+  -webkit-mask-image: linear-gradient(90deg, #000 47.5%, transparent 52.5%); mask-image: linear-gradient(90deg, #000 47.5%, transparent 52.5%);
+  -webkit-mask-size: 220% 100%; mask-size: 220% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: folha-rastro .9s cubic-bezier(.55,.06,.35,1) both; }
+#abertura.f-sai-ab {
+  -webkit-mask-image: linear-gradient(90deg, transparent 47.5%, #000 52.5%); mask-image: linear-gradient(90deg, transparent 47.5%, #000 52.5%);
+  -webkit-mask-size: 220% 100%; mask-size: 220% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: folha-rastro .9s cubic-bezier(.55,.06,.35,1) both; }
+@keyframes folha-rastro { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { #folha { display: none !important; } }
+
+/* galeria da ficha: só o contador, sem legenda */
+#sheet .gal figure { position: relative; }
+#sheet .gal .gnum { position: absolute; right: 8px; bottom: 8px; font: 600 11px/1 var(--sans); color: #fff; background: rgba(7,18,29,.55); padding: 4px 7px; border-radius: 99px; }
+.creditos summary { cursor: pointer; font-weight: 600; }
+.creditos ul { margin: 8px 0 0; padding-left: 18px; font-size: 12px; line-height: 17px; color: var(--tinta-suave); }
+.creditos li { margin: 3px 0; }
+.creditos a { color: inherit; }
