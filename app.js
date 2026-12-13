@@ -12,17 +12,17 @@ const FONTS = ["Noto Sans Regular", "Noto Sans Bold", "Noto Sans Italic"];
 const KIND = { a: "Atração", e: "Estação e transporte", h: "Hospedagem", s: "Passeio fora do centro" };
 
 /* ---------- dados pessoais (só no aparelho) ---------- */
-function importarPrivado() {
-  const m = location.hash.match(/^#dados=([A-Za-z0-9_\-]+)/);
-  if (!m) return;
+function importarPrivado(txtLink) {
+  const m = (txtLink || location.hash).match(/#dados=([A-Za-z0-9_\-]+)/);
+  if (!m) return false;
   try {
     let b = m[1].replace(/-/g, "+").replace(/_/g, "/");
     b += "=".repeat((4 - b.length % 4) % 4);
     const txt = decodeURIComponent(escape(atob(b)));
     ls.set("priv", JSON.parse(txt));
-    history.replaceState(null, "", location.pathname);
-    setTimeout(() => alertaSuave("Seus dados da viagem foram guardados neste aparelho."), 600);
-  } catch (e) { console.log("dados inválidos", e); }
+    if (!txtLink) { history.replaceState(null, "", location.pathname); setTimeout(() => alertaSuave("Seus dados da viagem foram guardados neste aparelho."), 600); }
+    return true;
+  } catch (e) { console.log("dados inválidos", e); return false; }
 }
 importarPrivado();
 const PRIV = ls.get("priv", null);
@@ -731,9 +731,16 @@ function renderTempo() {
     `<h2>Usar sem internet</h2><div class="card"><p>${ok ? "Último download completo: " + new Date(ok.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + " (" + ok.n + " arquivos)." : "Ainda não baixado. Com Wi-Fi, toque no botão: guarda o mapa das 4 cidades e dos passeios, as fotos, as rotas e a previsão."}</p>
     <div class="bar"><i id="pbar"></i></div><p class="note" id="pmsg"></p>
     <button class="btn" id="baixar">${ok ? "Atualizar dados offline" : "Baixar para offline"}</button></div>
-    <div class="card"><b>Dados pessoais da viagem</b><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens e voos)." : "Ainda não carregados. Abra o link pessoal que recebeu no Claude."}</p></div>
+    <div class="card"><b>Dados pessoais da viagem</b><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens e voos)." : "Ainda não carregados neste aparelho."}</p>
+    <p class="note">No app instalado na tela de início, copie o link pessoal (o que termina em #dados=…) e cole aqui.</p>
+    <input id="linkdados" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link pessoal" style="width:100%;box-sizing:border-box;min-height:44px;margin:4px 0 10px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:transparent;color:inherit">
+    <button class="btn" id="colardados">${PRIV ? "Substituir dados" : "Guardar dados"}</button><p class="note" id="dmsg"></p></div>
     <p class="note">Previsão: Open-Meteo. Mapa: OpenFreeMap e OpenStreetMap. Rotas: OSRM (routing.openstreetmap.de). Fotos: Wikimedia Commons (autor e licença em "Créditos das fotos", abaixo). Linhas e paradas: OpenStreetMap; confira horários no app da empresa local.</p>` + creditosFotos();
   $("#baixar").onclick = baixarTudo;
+  $("#colardados").onclick = () => {
+    if (importarPrivado($("#linkdados").value.trim())) { $("#dmsg").textContent = "Guardado. Recarregando…"; setTimeout(() => location.reload(), 700); }
+    else $("#dmsg").textContent = "Esse texto não parece o link pessoal. Ele termina com #dados= seguido de letras e números.";
+  };
 }
 
 /* ---------- download offline ---------- */
