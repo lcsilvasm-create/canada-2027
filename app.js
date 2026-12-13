@@ -121,7 +121,9 @@ try {
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
   map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true, showAccuracyCircle: true }), "bottom-right");
   map.touchZoomRotate.disableRotation();
-  map.on("load", () => { addRouteLayers(); desenhaDia(); });
+  window.__mapa = map;
+  map.on("load", () => { addRouteLayers(); addTranspLayers(); addMuseuLayers(); desenhaDia(); atualizaMuseus(); });
+  map.on("moveend", () => atualizaMuseus());
   map.on("error", e => console.log("map", e && e.error && e.error.message));
   setTimeout(() => { desenhaDia(); enquadra(); }, 0);
 } catch (e) { console.log("mapa indisponível", e); }
@@ -132,6 +134,153 @@ function addRouteLayers() {
   const cor = ["match", ["get", "m"], "car", "#2f5fae", "#b3102a"];
   map.addLayer({ id: "rota", type: "line", source: "rota", filter: ["!", ["get", "reta"]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": cor, "line-width": 5 } });
   map.addLayer({ id: "rota-reta", type: "line", source: "rota", filter: ["get", "reta"], paint: { "line-color": cor, "line-width": 4, "line-dasharray": [1.5, 1.5] } });
+}
+
+/* ---------- transporte público no mapa (dados do OpenStreetMap, guardados no app) ---------- */
+const VAZIO = { type: "FeatureCollection", features: [] };
+const TR = {};
+let verTransp = ls.get("verTransp", true);
+const TIPO = { subway: "Metrô", light_rail: "Trem leve", tram: "Bonde (streetcar)", bus: "Ônibus" };
+const nomeTipo = t => t === "light_rail" ? (cidade === "ottawa" ? "O-Train" : "REM (trem leve)") : TIPO[t];
+const TRP = {};
+function dadosTransp(c) { return TRP[c] || (TRP[c] = _dadosTransp(c)); }
+async function _dadosTransp(c) {
+  try {
+    const j = await (await fetch(`dados/transit-${c}.json`)).json();
+    j.stops.features.forEach(f => { const l = f.properties.l; f.properties.c = l.length ? l[0][2] : "#555"; });
+    TR[c] = j;
+  } catch (e) { TR[c] = null; }
+  return TR[c];
+}
+function addTranspLayers() {
+  map.addSource("tr-l", { type: "geojson", data: VAZIO });
+  map.addSource("tr-s", { type: "geojson", data: VAZIO });
+  // textos em fontes separadas: se as letras do mapa não carregarem, linhas e paradas continuam aparecendo
+  map.addSource("tr-lt", { type: "geojson", data: VAZIO });
+  map.addSource("tr-st", { type: "geojson", data: VAZIO });
+  const B = "rota-case", metro = ["in", ["get", "t"], ["literal", ["subway", "light_rail"]]];
+  const L = (o) => map.addLayer(o, B);
+  L({ id: "tr-bus", type: "line", source: "tr-l", minzoom: 14, filter: ["==", ["get", "t"], "bus"], layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 14, 1, 17, 3], "line-opacity": .5 } });
+  L({ id: "tr-tram", type: "line", source: "tr-l", minzoom: 11.5, filter: ["==", ["get", "t"], "tram"], layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 16, 3.5], "line-opacity": .85 } });
+  L({ id: "tr-metro-case", type: "line", source: "tr-l", filter: metro, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 16, 10] } });
+  L({ id: "tr-metro", type: "line", source: "tr-l", filter: metro, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2, 16, 6] } });
+  L({ id: "tr-lbl", type: "symbol", source: "tr-lt", minzoom: 15, filter: ["!=", ["get", "t"], "bus"], layout: { "symbol-placement": "line", "symbol-spacing": 280, "text-field": ["get", "r"], "text-font": ["Noto Sans Bold"], "text-size": 11 }, paint: { "text-color": "#ffffff", "text-halo-color": ["get", "c"], "text-halo-width": 3 } });
+  L({ id: "tr-lbl-bus", type: "symbol", source: "tr-lt", minzoom: 16, filter: ["==", ["get", "t"], "bus"], layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["get", "r"], "text-font": ["Noto Sans Bold"], "text-size": 10 }, paint: { "text-color": "#ffffff", "text-halo-color": "#5d6b7d", "text-halo-width": 2.5 } });
+  L({ id: "tr-st-bus", type: "circle", source: "tr-s", minzoom: 15.5, filter: ["==", ["get", "k"], "bus"], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 15.5, 3, 18, 6], "circle-color": "#ffffff", "circle-stroke-color": "#4a5869", "circle-stroke-width": 2 } });
+  L({ id: "tr-st-tram", type: "circle", source: "tr-s", minzoom: 14, filter: ["==", ["get", "k"], "tram"], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 14, 3, 18, 7], "circle-color": "#ffffff", "circle-stroke-color": "#d52b1e", "circle-stroke-width": 2.5 } });
+  L({ id: "tr-st-metro", type: "circle", source: "tr-s", filter: ["==", ["get", "k"], "subway"], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3, 14, 6, 17, 10], "circle-color": "#ffffff", "circle-stroke-color": ["get", "c"], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 10, 2, 16, 4] } });
+  L({ id: "tr-st-metro-m", type: "symbol", source: "tr-st", minzoom: 14, filter: ["==", ["get", "k"], "subway"], layout: { "text-field": "M", "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 14, 9, 17, 13], "text-allow-overlap": true }, paint: { "text-color": "#1c1d20" } });
+  L({ id: "tr-st-metro-n", type: "symbol", source: "tr-st", minzoom: 12.5, filter: ["==", ["get", "k"], "subway"], layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.3], "text-anchor": "top", "text-max-width": 9 }, paint: { "text-color": "#1c1d20", "text-halo-color": "#ffffff", "text-halo-width": 1.8 } });
+  L({ id: "tr-st-n", type: "symbol", source: "tr-st", minzoom: 16.5, filter: ["!=", ["get", "k"], "subway"], layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 10.5, "text-offset": [0, 1], "text-anchor": "top", "text-max-width": 8, "text-optional": true }, paint: { "text-color": "#3b3d42", "text-halo-color": "#ffffff", "text-halo-width": 1.5 } });
+  aplicaVisTransp();
+}
+const TR_LAYERS = ["tr-bus", "tr-tram", "tr-metro-case", "tr-metro", "tr-lbl", "tr-lbl-bus", "tr-st-bus", "tr-st-tram", "tr-st-metro", "tr-st-metro-m", "tr-st-metro-n", "tr-st-n"];
+function aplicaVisTransp() {
+  if (!map || !map.getLayer("tr-metro")) return;
+  TR_LAYERS.forEach(l => map.setLayoutProperty(l, "visibility", verTransp ? "visible" : "none"));
+  const b = $("#btn-transp"); if (b) b.setAttribute("aria-pressed", verTransp);
+}
+let trCidade = null;
+async function atualizaTransp() {
+  if (!map || !map.getSource("tr-l")) return;
+  const c = cidade; if (trCidade === c) return;
+  const d = await dadosTransp(c);
+  if (c !== cidade) return;
+  trCidade = c;
+  map.getSource("tr-l").setData(d ? d.lines : VAZIO);
+  map.getSource("tr-s").setData(d ? d.stops : VAZIO);
+  map.getSource("tr-lt").setData(d ? d.lines : VAZIO);
+  map.getSource("tr-st").setData(d ? d.stops : VAZIO);
+}
+function chips(l) {
+  const grupos = {};
+  l.forEach(([t, r, c]) => (grupos[t] = grupos[t] || []).push([r, c]));
+  return Object.entries(grupos).map(([t, rs]) => `<p class="tg">${esc(nomeTipo(t))}</p><div class="lns">${rs.map(([r, c]) => `<span class="ln" style="background:${esc(c)}">${esc(r)}</span>`).join("")}</div>`).join("");
+}
+let popup = null;
+function cliqueTransp(e) {
+  if (!map.getLayer("tr-st-metro") || !verTransp) return false;
+  const bx = [[e.point.x - 12, e.point.y - 12], [e.point.x + 12, e.point.y + 12]];
+  const st = map.queryRenderedFeatures(bx, { layers: ["tr-st-metro", "tr-st-tram", "tr-st-bus"] });
+  let html = "";
+  if (st.length) {
+    const p = st[0].properties, l = JSON.parse(p.l || "[]");
+    const k = { subway: "Estação", tram: "Parada de bonde", bus: "Parada de ônibus" }[p.k];
+    html = `<p class="k">${k}</p><b>${esc(p.n)}</b>${l.length ? `<p class="tg0">Linhas que passam aqui</p>` + chips(l) : `<p class="note">Linhas não informadas no mapa.</p>`}`;
+  } else {
+    const ln = map.queryRenderedFeatures(bx, { layers: ["tr-metro", "tr-tram", "tr-bus"] });
+    if (!ln.length) return false;
+    const vistos = new Set(), l = [];
+    ln.forEach(f => { const q = f.properties, key = q.t + q.r; if (!vistos.has(key)) { vistos.add(key); l.push([q.t, q.r, q.c, q.n]); } });
+    html = `<p class="k">Linhas neste trecho</p>` + l.slice(0, 8).map(([t, r, c, n]) => `<p class="lr"><span class="ln" style="background:${esc(c)}">${esc(r)}</span> ${esc(nomeTipo(t))}${n ? ` · ${esc(n)}` : ""}</p>`).join("");
+  }
+  if (popup) popup.remove();
+  popup = new maplibregl.Popup({ closeButton: true, maxWidth: "290px", className: "trpop" }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+  return true;
+}
+
+/* ---------- andares dos museus sobre o mapa ---------- */
+let MM = null;
+const andarSel = {};
+const PLAN_LUGAR = {};
+G.P.forEach(p => { if (p.plan) PLAN_LUGAR[p.plan] = p.id; });
+function andarRua(k) {
+  const a = G.PLANTAS[k].andares, i = a.findIndex(x => /rua|Térreo|^Nível 1$/.test(x[0]));
+  return i >= 0 ? i : a.length - 1;
+}
+function centro(g) { let x = 0, y = 0; g.forEach(p => { x += p[0]; y += p[1]; }); return [x / g.length, y / g.length]; }
+async function addMuseuLayers() {
+  map.addSource("mu", { type: "geojson", data: VAZIO });
+  map.addSource("mu-t", { type: "geojson", data: VAZIO });
+  map.addLayer({ id: "mu-fill", type: "fill", source: "mu", minzoom: 15.5, paint: { "fill-color": ["get", "c"], "fill-opacity": .88 } }, "rota-case");
+  map.addLayer({ id: "mu-line", type: "line", source: "mu", minzoom: 15.5, paint: { "line-color": ["case", ["get", "m"], "#1c1d20", "#8a857d"], "line-width": ["case", ["get", "m"], 2, 1] } }, "rota-case");
+  map.addLayer({ id: "mu-t", type: "symbol", source: "mu-t", minzoom: 16.3, layout: { "text-field": ["get", "t"], "text-font": ["Noto Sans Bold"], "text-size": ["case", ["get", "m"], 13, 11], "text-max-width": 12, "text-allow-overlap": true }, paint: { "text-color": "#1c1d20", "text-halo-color": "#ffffff", "text-halo-width": 2 } });
+  try { MM = await (await fetch("dados/museus-mapa.json")).json(); } catch (e) { MM = null; }
+  pintaMuseus();
+}
+function pintaMuseus() {
+  if (!MM || !map.getSource("mu")) return;
+  const fs = [], ts = [];
+  Object.entries(MM).forEach(([k, parts]) => {
+    const pl = G.PLANTAS[k]; if (!pl) return;
+    const i = andarSel[k] ?? andarRua(k), [lv, txt, cs] = pl.andares[i];
+    parts.forEach(pt => {
+      fs.push({ type: "Feature", properties: { k, m: !!pt.m, c: pt.m ? cs[0] : "#e4e1dc" }, geometry: { type: "Polygon", coordinates: [pt.g] } });
+      if (!pt.m) ts.push({ type: "Feature", properties: { m: false, t: pt.n }, geometry: { type: "Point", coordinates: centro(pt.g) } });
+    });
+    const main = parts.find(p => p.m);
+    if (main) ts.push({ type: "Feature", properties: { m: true, t: `${lv}: ${txt}` }, geometry: { type: "Point", coordinates: centro(main.g) } });
+  });
+  map.getSource("mu").setData({ type: "FeatureCollection", features: fs });
+  map.getSource("mu-t").setData({ type: "FeatureCollection", features: ts });
+}
+let museuAtivo = null;
+function atualizaMuseus() {
+  if (!map || !MM) return;
+  let k = null;
+  if (map.getZoom() >= 15.5) {
+    const b = map.getBounds(), c = map.getCenter(); let best = 1e9;
+    Object.entries(MM).forEach(([kk, parts]) => {
+      const m = parts.find(p => p.m); if (!m) return;
+      const [x, y] = centro(m.g);
+      if (!b.contains([x, y])) return;
+      const d = Math.hypot(x - c.lng, y - c.lat); if (d < best) { best = d; k = kk; }
+    });
+  }
+  museuAtivo = k;
+  const el = $("#andares");
+  const tx = $("#andar-txt");
+  if (!k) { el.hidden = true; tx.hidden = true; return; }
+  const pl = G.PLANTAS[k], sel = andarSel[k] ?? andarRua(k);
+  el.hidden = false; tx.hidden = false;
+  const [lv, txt, cs] = pl.andares[sel];
+  tx.innerHTML = `<span class="sw" style="background:${esc(cs[0])}"></span><div><b>${esc(pl.n)} · ${esc(lv)}</b><br>${esc(txt)}<br><small>Prédio com contorno preto = área do andar escolhido. Esquema aproximado; confira o mapa na entrada.</small></div>`;
+  el.innerHTML = `<p>${esc(pl.n.replace(/\s*\(.*\)/, ""))}</p>` + pl.andares.map(([lv], i) => `<button data-i="${i}" aria-pressed="${i === sel}">${esc(lv.replace(" (rua)", "").replace(" (abaixo)", ""))}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { andarSel[k] = +b.dataset.i; pintaMuseus(); atualizaMuseus(); });
+}
+function mostraAndares(k, voa) {
+  const m = MM && MM[k] && MM[k].find(p => p.m);
+  if (voa && map && m) { fechaSheet(); map.flyTo({ center: centro(m.g), zoom: 17.2, duration: 800 }); }
 }
 
 function stopsDoDia(d, c) {
@@ -145,6 +294,7 @@ function limpaMarkers() { markers.forEach(m => m.remove()); markers = []; }
 function desenhaDia() {
   if (!map) return;
   limpaMarkers();
+  atualizaTransp();
   const d = G.DIAS.find(x => x.n === dia);
   const sd = stopsDoDia(d, cidade);
   const ids = sd ? sd.s : [];
@@ -261,7 +411,7 @@ function abre(id, voa = true) {
   const D = (window.DET || {})[id] || {};
   const fato = (t, v) => v ? `<span><b>${t}</b>${esc(v)}</span>` : "";
   $("#sheetc").innerHTML =
-    (f ? `<img class="ph" src="${esc(f.u)}" alt="${esc(p.n)}"><p class="credit">Foto: Wikimedia Commons, via Wikipedia</p>` : "") +
+    galeria(id, p, f) +
     `<div class="in"><p class="k">${esc(KIND[p.k])}</p><h2>${esc(p.n)}</h2>` +
     (ds.length ? `<p class="dias">${esc(ds.join(" · "))}</p>` : "") +
     `<div class="facts">${fato("Quanto custa", p.p)}${fato("Horário", p.hr)}${fato("Tempo sugerido", p.t)}</div>` +
@@ -273,15 +423,26 @@ function abre(id, voa = true) {
     (D.dic ? `<dt>Dicas</dt><dd>${esc(D.dic)}</dd>` : "") + leg + `</dl>` +
     (D.kid ? `<p class="kid"><b>Com criança:</b> ${esc(D.kid)}</p>` : "") +
     `<div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking" target="_blank" rel="noopener">Como chegar</a>` +
-    `<button class="btn alt" id="zoomin">Ver de perto</button>` + (p.plan ? `<button class="btn alt" id="verplan">Planta do museu</button>` : "") + `</div>` +
+    `<button class="btn alt" id="zoomin">Ver de perto</button>` + (p.plan ? `<button class="btn alt" id="vermapa">Andares no mapa</button><button class="btn alt" id="verplan">Planta em lista</button>` : "") + `</div>` +
     (p.plan ? `<div id="planbox"></div>` : "") + `</div>`;
   $("#sheet").classList.add("on"); $("#sheet").scrollTop = 0;
   $("#zoomin").onclick = () => map && map.flyTo({ center: [p.lon, p.lat], zoom: 17.5, offset: [0, -140] });
+  if (p.plan) $("#vermapa").onclick = () => mostraAndares(p.plan, true);
   if (p.plan) $("#verplan").onclick = () => { $("#planbox").innerHTML = planta(p.plan); $("#planbox").scrollIntoView({ behavior: "smooth" }); };
+}
+function galeria(id, p, f) {
+  const FT = (window.FOTOS || {})[id] || [];
+  if (!FT.length) return f ? `<img class="ph" src="${esc(f.u)}" alt="${esc(p.n)}"><p class="credit">Foto: Wikimedia Commons, via Wikipedia</p>` : "";
+  return `<div class="gal" id="gal">${FT.map((x, i) => `<figure><img src="${esc(x.f)}" alt="${esc(p.n)}, foto ${i + 1}" ${i ? 'loading="lazy"' : ""}>` +
+    `<figcaption>${FT.length > 1 ? `<b>${i + 1}/${FT.length}</b> · ` : ""}Foto: ${esc(x.a)} · ${esc(x.l)} · <a href="${esc(x.s)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`).join("")}</div>`;
 }
 function fechaSheet() { $("#sheet").classList.remove("on"); selId = null; markers.forEach(m => m.getElement().classList.remove("sel")); }
 $("#sheetx").onclick = fechaSheet;
-if (map) map.on("click", e => { const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest(".pin")) return; fechaSheet(); });
+if (map) map.on("click", e => {
+  const t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest(".pin")) return;
+  if (cliqueTransp(e)) return;
+  fechaSheet();
+});
 
 function planta(id) {
   const pl = G.PLANTAS[id];
@@ -392,7 +553,7 @@ function renderTempo() {
     <div class="bar"><i id="pbar"></i></div><p class="note" id="pmsg"></p>
     <button class="btn" id="baixar">${ok ? "Atualizar dados offline" : "Baixar para offline"}</button></div>
     <div class="card"><b>Dados pessoais da viagem</b><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens e voos)." : "Ainda não carregados. Abra o link pessoal que recebeu no Claude."}</p></div>
-    <p class="note">Previsão: Open-Meteo. Mapa: OpenFreeMap e OpenStreetMap. Rotas: OSRM (routing.openstreetmap.de). Fotos: Wikipedia.</p>`;
+    <p class="note">Previsão: Open-Meteo. Mapa: OpenFreeMap e OpenStreetMap. Rotas: OSRM (routing.openstreetmap.de). Fotos: Wikimedia Commons (autor e licença em cada foto). Linhas e paradas: OpenStreetMap; confira horários no app da empresa local.</p>`;
   $("#baixar").onclick = baixarTudo;
 }
 
@@ -425,7 +586,7 @@ async function baixarTudo() {
     for (const f of FONTS) for (const r of ["0-255", "256-511", "8192-8447"]) urls.add(GLYPHS.replace("{fontstack}", encodeURIComponent(f)).replace("{range}", r));
     const lista = [...urls];
     let feitos = 0, falhas = 0;
-    const total = lista.length + P.length + G.DIAS.length * 2 + 1;
+    const total = lista.length + listaFotos().length + G.DIAS.length * 2 + 1;
     const passo = () => { feitos++; bar(feitos / total); };
     async function pega(u) {
       try {
@@ -437,22 +598,8 @@ async function baixarTudo() {
     msg(`Baixando ${lista.length} pedaços de mapa…`);
     let i = 0;
     await Promise.all(Array.from({ length: 8 }, async () => { while (i < lista.length) await pega(lista[i++]); }));
-    msg("Baixando fotos…");
-    const fc = await caches.open("fotos-v1"), fotos = ls.get("fotos", {});
-    for (const p of P) {
-      try {
-        if (!fotos[p.id] && p.w) {
-          const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(p.w.replace(/ /g, "_")));
-          if (r.ok) {
-            const j = await r.json();
-            let u = j.thumbnail && j.thumbnail.source;
-            if (u && j.originalimage && j.originalimage.width > 800) u = u.replace(/\/\d+px-/, "/800px-");
-            if (u) { const im = await fetch(u, { mode: "no-cors" }); await fc.put(u, im); fotos[p.id] = { u }; ls.set("fotos", fotos); }
-          }
-        }
-      } catch (e) { falhas++; }
-      passo();
-    }
+    msg("Guardando as fotos dos lugares…");
+    await guardaFotos(passo);
     msg("Calculando as rotas dos dias…");
     for (const d of G.DIAS) for (const c of [d.c, d.c2]) { if (c) { await calculaRota(d.n, c); } passo(); }
     msg("Atualizando a previsão do tempo…");
@@ -466,10 +613,29 @@ async function baixarTudo() {
   btn.disabled = false;
 }
 
+/* ---------- fotos guardadas no aparelho ---------- */
+const listaFotos = () => Object.values(window.FOTOS || {}).flat().map(x => x.f);
+async function guardaFotos(passo) {
+  if (!("caches" in window)) return 0;
+  const c = await caches.open("fotos-v2"), fs = listaFotos();
+  let i = 0, novas = 0;
+  const base = new URL(".", location.href).href;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (i < fs.length) {
+      const u = base + fs[i++];
+      try { if (!(await c.match(u))) { const r = await fetch(u); if (r.ok) { await c.put(u, r); novas++; } } } catch (e) {}
+      if (passo) passo();
+    }
+  }));
+  return novas;
+}
+
 /* ---------- partida ---------- */
 renderRoteiro(); renderGuia(); renderTransp(); renderTopo();
 if (!map) $("#v-mapa").insertAdjacentHTML("beforeend", `<p class="card" style="position:absolute;left:16px;right:16px;top:45%">O mapa não carregou. Abra uma vez com internet e use "Baixar para offline" na aba Tempo.</p>`);
 const w = ls.get("tempo", null);
 if (navigator.onLine && (!w || Date.now() - w.t > 3 * 3600e3)) atualizaTempo();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.log("sw", e));
+if (navigator.onLine) setTimeout(() => guardaFotos().catch(() => {}), 4000);
+$("#btn-transp").onclick = () => { verTransp = !verTransp; ls.set("verTransp", verTransp); aplicaVisTransp(); if (popup) popup.remove(); };
 }
