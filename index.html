@@ -26,7 +26,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .view.on{display:block}
 #v-mapa{overflow:hidden;padding-top:0}
 #map{position:absolute;inset:0}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;height:calc(62px + var(--sb));padding-bottom:var(--sb);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:30}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;height:calc(62px + var(--sb));padding-bottom:var(--sb);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);z-index:30}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--mute)}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button[aria-current=true]{color:var(--red)}
@@ -158,6 +158,7 @@ nav.tabs button[aria-current=true]{color:var(--red)}
 <section class="view" id="v-roteiro" aria-label="Roteiro"><div class="pg" id="roteiro"></div></section>
 <section class="view" id="v-guia" aria-label="Guia"><div class="pg" id="guia"></div></section>
 <section class="view" id="v-transp" aria-label="Transporte"><div class="pg" id="transp"></div></section>
+<section class="view" id="v-compras" aria-label="Shopping"><div class="pg" id="compras"></div></section>
 <section class="view" id="v-tempo" aria-label="Tempo e offline"><div class="pg" id="tempo"></div></section>
 
 <div id="viewer" hidden role="dialog" aria-label="Planta ilustrada do museu">
@@ -211,6 +212,7 @@ nav.tabs button[aria-current=true]{color:var(--red)}
  <button data-v="roteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Roteiro</button>
  <button data-v="guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>Guia</button>
  <button data-v="transp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".5"/><circle cx="15" cy="14" r=".5"/></svg>Transporte</button>
+ <button data-v="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shopping</button>
  <button data-v="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg>Tempo</button>
 </nav>
 
@@ -223,6 +225,7 @@ nav.tabs button[aria-current=true]{color:var(--red)}
 <script src="det-montreal.js"></script>
 <script src="fotos.js"></script>
 <script src="plantas.js"></script>
+<script src="compras.js"></script>
 <script src="app.js"></script>
 <script src="nav.js"></script>
 </body>
