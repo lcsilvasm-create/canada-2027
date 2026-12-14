@@ -136,7 +136,7 @@ outlet: {
  dest: ["Roots e Canada Goose (casacos canadenses)", "Marcas esportivas e de malas", "Praça de alimentação"],
  hist: "Aberto em 2013 pela Simon, em Halton Hills, a oeste de Toronto.",
  como: "No dia 1, de carro, direto do aeroporto: cerca de 30 min. Do outlet ao centro, 45 min a 1h; saiam antes das 16h para fugir do pico.",
- dic: "Confiram no site o horário do dia e os cupons (VIP Shopper Club, gratuito). Deixem as malas no porta-malas, fora da vista, e estacionem perto da entrada. Lembrem do imposto de 13% somado no caixa e da franquia de bagagem da Delta na volta."
+ dic: "Confiram no site o horário do dia e os cupons (VIP Shopper Club, gratuito). Deixem as malas no porta-malas, fora da vista, e estacionem perto da entrada. Lembrem do imposto de 13% somado no caixa. Vocês vão só com mala de mão: o que comprarem precisa caber nela, ou paguem uma mala despachada na volta (US$ 75 na Delta, pelo recibo)."
 }
 });
 Object.assign(window.DET, {
