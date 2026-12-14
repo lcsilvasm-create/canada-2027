@@ -98,7 +98,7 @@ ripleys: {
  dest: ["Dangerous Lagoon, o túnel subaquático com esteira", "Planet Jellies, com águas-vivas em aquários iluminados por cores", "Ray Bay, tanque onde se pode tocar raias", "Canadian Waters, com polvo-gigante do Pacífico e lagostas", "Mergulhadores alimentando os peixes em horários marcados"],
  hist: "Aberto em outubro de 2013, tem 5,7 milhões de litros de água e cerca de 20 mil animais de mais de 450 espécies.",
  como: "Ao lado da CN Tower, 10 min a pé da Union Station pela Skywalk.",
- dic: "Comprem ingresso com horário para pular a fila. Dia 4: deixem as malas na Union Station antes e reservem 2 horas para a visita, voltando à estação até 15h45 para o trem das 16h38.",
+ dic: "Comprem ingresso com horário para pular a fila. É a opção coberta da sexta (dia 4), no lugar do Distillery: deixem as malas na Union Station antes e reservem 2 horas, voltando à estação até 15h45 para o trem das 16h38.",
  kid: "Um dos programas mais divertidos da viagem para criança, principalmente o tanque de toque e o túnel."
 },
 casaloma: {
@@ -135,8 +135,8 @@ outlet: {
  txt: "O Toronto Premium Outlets é um shopping outlet a céu aberto com cerca de 85 lojas de marcas americanas, canadenses e europeias, como Nike, Coach, Michael Kors, Calvin Klein, Polo Ralph Lauren e Roots. As lojas são ligadas por calçadas cobertas parcialmente; no frio dá para ir de loja em loja.",
  dest: ["Roots e Canada Goose (casacos canadenses)", "Marcas esportivas e de malas", "Praça de alimentação"],
  hist: "Aberto em 2013 pela Simon, em Halton Hills, a oeste de Toronto.",
- como: "Uber ou táxi: cerca de 40 min da cidade fora do horário de pico. Ônibus não compensa com a volta à noite.",
- dic: "Confiram no site o horário do dia e os cupons (VIP Shopper Club, gratuito). Lembrem do imposto de 13% somado no caixa e da franquia de bagagem da Delta na volta."
+ como: "No dia 1, de carro, direto do aeroporto: cerca de 30 min. Do outlet ao centro, 45 min a 1h; saiam antes das 16h para fugir do pico.",
+ dic: "Confiram no site o horário do dia e os cupons (VIP Shopper Club, gratuito). Deixem as malas no porta-malas, fora da vista, e estacionem perto da entrada. Lembrem do imposto de 13% somado no caixa e da franquia de bagagem da Delta na volta."
 }
 });
 Object.assign(window.DET, {
