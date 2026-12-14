@@ -106,7 +106,7 @@ cabane: {
  dest: ["A refeição farta no estilo de banquete", "A tire sur la neige", "A casa de evaporação, onde se vê a seiva virar xarope", "Passeios de carroça ou trenó e música folclórica em algumas cabanes"],
  hist: "O xarope de bordo era produzido pelos povos indígenas muito antes da chegada dos europeus. São necessários cerca de 40 litros de seiva para fazer 1 litro de xarope. A temporada, o temps des sucres, vai de março a abril, quando os dias ficam acima de zero e as noites abaixo.",
  como: "De carro, cerca de 1 hora de Montreal até Rigaud (Sucrerie de la Montagne).",
- dic: "Reservem com antecedência, principalmente no fim de semana. Confirmem se a casa está aberta na quinta 11/3. A Sucrerie de la Montagne funciona o ano todo e é das mais tradicionais.",
+ dic: "Reservem com antecedência, principalmente no fim de semana. Confirmem se a casa está aberta na sexta 12/3. A Sucrerie de la Montagne funciona o ano todo e é das mais tradicionais.",
  kid: "A tire na neve é a parte preferida das crianças."
 },
 yul: {

@@ -138,8 +138,8 @@ const DIAS = [
 {n:7,dt:"2026-03-08",lbl:"seg 8/mar",t:"Montmorency, Sainte-Anne e Île d'Orléans",c:"quebec",m:"car",s:["h_qc","montmorency","steanne","orleans","h_qc"],d:"De carro. Opção coberta: Hôtel du Parlement e Citadelle."},
 {n:8,dt:"2026-03-09",lbl:"ter 9/mar",t:"Vieux-Québec e Hôtel de Glace",c:"quebec",m:"foot",s:["h_qc","frontenac","basil_qc","seminaire","tresor","champlain","royale","mcq","h_qc"],x:["glace"],d:"Fim de tarde no Hôtel de Glace (cerca de 30 min de carro). Opção coberta: Ursulines no lugar do Petit-Champlain."},
 {n:9,dt:"2026-03-10",lbl:"qua 10/mar",t:"Saint-Roch, trem e AURA",c:"quebec",m:"foot",s:["h_qc","stroch","palais"],c2:"montreal",s2:["centrale","h_mtl","stpaul","nd_mtl","h_mtl"],d:"Trem #37 às 12h32, chegada 15h54, check-in às 17h. AURA à noite."},
-{n:10,dt:"2026-03-11",lbl:"qui 11/mar",t:"Cabane à sucre",c:"montreal",m:"car",s:["h_mtl","cabane","h_mtl"],d:"De carro. Reservar a cabane."},
-{n:11,dt:"2026-03-12",lbl:"sex 12/mar",t:"Oratório e bairros",c:"montreal",m:"car",s:["h_mtl","oratoire","mileend","biodome","jardin","h_mtl"],d:"Metrô e táxi entre os pontos; as distâncias são grandes para caminhar no frio."},
+{n:10,dt:"2026-03-11",lbl:"qui 11/mar",t:"Oratório e bairros",c:"montreal",m:"car",s:["h_mtl","oratoire","mileend","biodome","jardin","h_mtl"],d:"Metrô e táxi entre os pontos; as distâncias são grandes para caminhar no frio."},
+{n:11,dt:"2026-03-12",lbl:"sex 12/mar",t:"Cabane à sucre",c:"montreal",m:"car",s:["h_mtl","cabane","h_mtl"],d:"De carro alugado (retirada nesta manhã). Reservar a cabane."},
 {n:12,dt:"2026-03-13",lbl:"sáb 13/mar",t:"Vieux-Montréal e Sherbrooke",c:"montreal",m:"foot",s:["h_mtl","pac","ramezay","mbam","mccord","reso","h_mtl"],d:"Opção coberta: Marché Jean-Talon. Volta pelo RÉSO."},
 {n:13,dt:"2026-03-14",lbl:"dom 14/mar",t:"Volta",c:"montreal",m:"car",s:["h_mtl","stpaul","h_mtl","yul"],d:"Checkout 11h. Horário de verão começou nesta madrugada. Saiam para o aeroporto até as 15h."}
 ];
