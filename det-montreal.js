@@ -11,7 +11,7 @@ h_mtl: {
  txt: "A hospedagem fica na borda oeste do Vieux-Montréal, perto da Square Victoria e do Quartier International, a região de escritórios que faz a transição entre a cidade antiga e o centro moderno. Daqui se vai a pé para a basílica de Notre-Dame, a rue Saint-Paul e o Vieux-Port, e o metrô Square-Victoria–OACI fica a poucos minutos.",
  dest: ["Square Victoria, com a entrada de metrô art nouveau, presente de Paris", "Vieux-Montréal a 5–10 min a pé", "Acesso ao RÉSO pelo Centre de commerce mondial"],
  como: "Metrô Square-Victoria–OACI (linha laranja). Táxi da Gare Centrale: 5 min.",
- dic: "Check-in 17h, checkout 11h. Para o aeroporto no dia 14, táxi com tarifa fixa do centro."
+ dic: "Check-in 17h, checkout 11h. O Airbnb tem garagem, que serve para o carro de quinta a domingo. No dia 14, vão de carro ao aeroporto e devolvam na Avis."
 },
 stpaul: {
  txt: "A rue Saint-Paul é a rua mais antiga de Montreal, com calçamento de pedra e prédios de pedra cinza dos séculos XVIII e XIX transformados em galerias, lojas, bistrôs e hotéis-butique. Ela corre paralela ao Vieux-Port, o antigo cais, e cruza a Place Jacques-Cartier, a praça inclinada que desce da prefeitura até o rio.",
@@ -83,7 +83,7 @@ oratoire: {
  txt: "O Oratoire Saint-Joseph é o maior santuário do Canadá e um dos maiores templos do mundo, na encosta norte do Mont Royal. A basílica, com uma das maiores cúpulas do mundo, é enorme e sóbria por dentro. Abaixo dela há a cripta, a capela votiva cheia de velas e muletas deixadas por fiéis, e o pequeno museu dedicado ao irmão André. Do terraço se vê o oeste da cidade.",
  dest: ["A cúpula e a nave da basílica", "A capela votiva com milhares de velas e muletas", "O túmulo e o museu do irmão André", "A capela original de madeira, de 1904", "Vista da cidade do terraço"],
  hist: "Tudo começou com o irmão André Bessette, porteiro de um colégio religioso a quem se atribuíam curas; ele construiu uma pequena capela em 1904 e o santuário cresceu com as doações. A basílica foi construída de 1924 a 1967. André morreu em 1937 e foi canonizado em 2010; seu coração é guardado num relicário, que chegou a ser roubado em 1973 e foi recuperado no ano seguinte.",
- como: "Metrô Côte-des-Neiges (linha azul) e 5 min a pé; há elevadores e uma navete interna até a basílica.",
+ como: "No dia 10, de carro, cerca de 20 min da Avis da rue Lajeunesse; estacionamento pago no local. De metrô: Côte-des-Neiges (linha azul) e 5 min a pé. Há elevadores e uma navete interna até a basílica.",
  dic: "Entrada livre; a escada central de 283 degraus é tradicionalmente subida de joelhos pelos peregrinos, mas há elevadores e escadas rolantes."
 },
 biodome: {
@@ -113,7 +113,7 @@ yul: {
  txt: "O Aeroporto Internacional Montréal-Trudeau fica a cerca de 20 km do centro. Para voos aos EUA há pré-imigração americana no próprio aeroporto: vocês passam pela imigração dos EUA em Montreal e chegam a Atlanta como voo doméstico, o que facilita a conexão para o Rio.",
  dest: ["Área de pré-imigração americana (US Preclearance) no setor transfronteiriço", "Lojas e restaurantes depois da segurança"],
  hist: "Leva o nome de Pierre Elliott Trudeau, primeiro-ministro do Canadá nas décadas de 1960 a 1980.",
- como: "Táxi de tarifa fixa do centro (C$49,45 de dia), 25–35 min. Ônibus 747 como alternativa.",
+ como: "De carro, 25–35 min do centro; devolução na Avis do aeroporto (590 boul. Albert-De Niverville) às 15h. Sem carro: táxi de tarifa fixa (C$49,45 de dia) ou ônibus 747.",
  dic: "Cheguem cerca de 3 horas antes do voo das 18h44. O horário de verão começa nesta madrugada (14/3): confiram se o celular atualizou."
 }
 });

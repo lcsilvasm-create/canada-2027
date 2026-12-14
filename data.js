@@ -128,7 +128,7 @@ const P = [
 {id:"biodome",c:"montreal",k:"a",n:"Biodôme",lat:45.5597,lon:-73.5497,w:"Montreal Biodome",ver:"Cinco ecossistemas das Américas, da floresta tropical ao polo, com pinguins.",h:"Era o velódromo das Olimpíadas de 1976 e virou museu vivo em 1992. Ao lado ficam o estádio e a torre inclinada.",p:"Adulto C$25,50; 5 a 17 anos C$13,50; família (2 adultos + 3 crianças) C$68.",t:"2 h"},
 {id:"jardin",c:"montreal",k:"a",n:"Jardin Botanique (estufas)",lat:45.5600,lon:-73.5630,w:"Montreal Botanical Garden",ver:"As estufas quentes com plantas tropicais.",h:"Criado em 1931 pelo irmão Marie-Victorin.",p:"Mesma tabela do Biodôme (adulto C$25,50).",t:"1 h"},
 {id:"cabane",c:"montreal",k:"s",n:"Cabane à sucre",lat:45.4480,lon:-74.2840,q:"Sucrerie de la Montagne, Rigaud",w:"Sugar shack",ver:"A refeição farta e a tire: xarope quente derramado na neve e enrolado num palito.",h:"Março é a época de colher a seiva do bordo; as cabanes à sucre abrem para a temporada.",p:"Refeição: conferir no site e reservar.",hr:"De carro, cerca de 1 hora de Montreal.",t:"3 h"},
-{id:"yul",c:"montreal",k:"e",n:"Aeroporto Trudeau (YUL)",lat:45.4577,lon:-73.7499,w:"Montréal–Trudeau International Airport",h:"Voo DL 2625 às 18h44 do dia 14. Há pré-imigração americana no próprio aeroporto: cheguem cerca de 3 horas antes."}
+{id:"yul",c:"montreal",k:"e",n:"Aeroporto Trudeau (YUL)",lat:45.4577,lon:-73.7499,w:"Montréal–Trudeau International Airport",h:"Voo DL 2625 às 18h44 do dia 14. Devolução do carro na Avis do aeroporto às 15h. Há pré-imigração americana no próprio aeroporto: cheguem cerca de 3 horas antes."}
 ];
 
 /* m: foot ou car (rota desenhada); d: dica do dia */
@@ -151,17 +151,21 @@ const DIAS = [
 DIAS.forEach(d => d.dt = d.dt.replace("2026", "2027"));
 
 const TRANSPORTE = [
-{c:"toronto",t:"Aeroporto Pearson → hospedagem",o:[
- ["UP Express (recomendado)","Do Terminal 3, pegue o Terminal Link (grátis, poucos minutos) até o Terminal 1. O UP Express sai a cada 15 min e leva 25 min até a Union Station.","Adulto C$12,35, ou C$9,25 pagando por aproximação do cartão; até 12 anos grátis. Group Pass para 4 pessoas: C$32,50 (só online)."],
+{c:"toronto",t:"Aeroporto Pearson → outlet → hospedagem (dia 1, de carro)",o:[
+ ["Carro da Sixt (reservado)","Do Terminal 3, trem Terminal Link (grátis) até a estação Viscount; no térreo, o telefone de cortesia ao lado da escada rolante chama a van preta da Sixt, 3–5 min até a loja. Retirada às 12h. Do aeroporto ao Toronto Premium Outlets, cerca de 30 min; do outlet ao Airbnb, 45 min a 1h (saiam por volta das 15h30). O Airbnb tem garagem.","Reserva pela Priceline; números de confirmação na seção Carros do roteiro. Loja: +1 437 253 6999."],
+ ["UP Express (sem carro)","Do Terminal 3, pegue o Terminal Link (grátis, poucos minutos) até o Terminal 1. O UP Express sai a cada 15 min e leva 25 min até a Union Station.","Adulto C$12,35, ou C$9,25 pagando por aproximação do cartão; até 12 anos grátis. Group Pass para 4 pessoas: C$32,50 (só online)."],
  ["Da Union Station até a hospedagem","Cerca de 1,3 km pela Bremner Boulevard, 15–20 min a pé com malas, ou táxi curto.","Táxi: corrida curta pelo taxímetro."],
  ["Táxi direto do aeroporto","30 a 60 min conforme o trânsito.","Cerca de C$65–68."]]},
+{c:"toronto",t:"Devolução do carro (dia 2)",o:[["A pé até a Sixt do centro","200 Wellington St W, cerca de 10 min do Airbnb. Devolução até as 12h; depois sigam a pé para o ferry.","Incluída na reserva."]]},
 {c:"toronto",t:"Hospedagem → Union Station (dia 4)",o:[["A pé","15–20 min. Deixem as malas no guarda-volumes da estação ou levem direto ao embarque.","Grátis."]]},
 {c:"ottawa",t:"Estação de Ottawa → hotel (dia 5, 20h52)",o:[["Táxi (recomendado à noite)","Cerca de 10 min até a Nicholas Street. Há fila de táxis na saída.","Pelo taxímetro."],["O-Train linha 1","Estação Tremblay (ao lado) até Rideau, depois 5 min a pé.","Pagamento por aproximação."]]},
 {c:"ottawa",t:"Hotel → estação (dia 7, trem 10h13)",o:[["Táxi","Saiam às 9h30. Cerca de 10 min.","Pelo taxímetro."]]},
 {c:"quebec",t:"Gare du Palais ↔ hospedagem",o:[["A pé","Cerca de 1 km, 12–15 min. Com gelo e malas, táxi.","Grátis."],["Táxi","Cerca de 5 min; há ponto na frente da estação.","Corrida curta pelo taxímetro."]]},
 {c:"montreal",t:"Gare Centrale → hospedagem (dia 10)",o:[["Táxi","Cerca de 5 min; check-in só às 17h.","Corrida curta pelo taxímetro."],["A pé","Cerca de 1 km, 15 min, parte pelo RÉSO.","Grátis."]]},
+{c:"montreal",t:"Retirada do carro (dia 10, às 15h)",o:[["Metrô linha laranja até Henri-Bourassa","Sentido Montmorency. Do Mile End, embarquem em Laurier ou Mont-Royal (cerca de 15 min); da hospedagem, em Square-Victoria (cerca de 30 min), sem baldeação. Saiam pela 10765 rue Lajeunesse: a Avis (10830 rue Lajeunesse) fica em frente. A loja anuncia busca gratuita do cliente; vale perguntar por telefone (+1 514 385 3115).","Metrô: pagamento por aproximação ou bilhete. Loja aberta qui e sex 8h–18h."]]},
 {c:"montreal",t:"Hospedagem → aeroporto YUL (dia 14, voo 18h44)",o:[
- ["Táxi (recomendado com malas)","25–35 min. Saiam até as 15h: o voo tem pré-imigração americana.","Tarifa fixa do centro: C$49,45 entre 5h e 23h."],
+ ["De carro, devolvendo na Avis do aeroporto","Saiam às 14h30 com as malas no carro; 25–35 min. Devolução às 15h na Avis do aeroporto (590 boul. Albert-De Niverville, Dorval) e de lá ao terminal. Cheguem cerca de 3 horas antes: o voo tem pré-imigração americana.","Incluída na reserva."],
+ ["Táxi (se algo der errado com o carro)","25–35 min.","Tarifa fixa do centro: C$49,45 entre 5h e 23h."],
  ["Ônibus 747","Liga o aeroporto ao centro 24 horas. Com malas, só se o ponto estiver perto.","C$11 em moedas no ônibus (sem notas); vale 24h no transporte."]]}
 ];
 

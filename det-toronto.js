@@ -9,8 +9,8 @@ h_tor: {
 yyz: {
  txt: "O Pearson é o maior aeroporto do Canadá e tem dois terminais de passageiros. A Delta opera no Terminal 3; o trem UP Express, que leva ao centro, sai do Terminal 1. Os dois terminais são ligados pelo Terminal Link, um trem automático gratuito que passa a cada poucos minutos.",
  dest: ["Imigração com quiosques automáticos: tenham passaportes e a eTA em mãos", "Terminal Link T3 → T1, grátis, cerca de 5 minutos", "UP Express no nível do Terminal 1, com máquinas de bilhete e leitores de cartão por aproximação"],
- como: "UP Express: 25 min até a Union Station, a cada 15 min. Táxi ou Uber: 30–60 min conforme o trânsito.",
- dic: "Comprem o Group Pass do UP Express online (4 pessoas, C$32,50) antes de pousar, ou paguem cada um com cartão por aproximação. Crianças até 12 anos não pagam."
+ como: "Vocês pegam o carro da Sixt: Terminal Link do T3 até a estação Viscount e van da Sixt (3–5 min). Sem carro, o UP Express leva 25 min até a Union Station.",
+ dic: "Na saída da imigração, sigam as placas do Terminal Link (\"Train to City\"). Na estação Viscount, desçam ao térreo: o telefone de cortesia da Sixt fica ao lado da escada rolante. Tenham à mão a CNH, o passaporte e o cartão de crédito do motorista."
 },
 union: {
  txt: "A Union Station é a porta de entrada de Toronto: num só prédio se cruzam o UP Express do aeroporto, os trens da VIA Rail para outras cidades, os trens regionais GO e a linha 1 do metrô. O edifício, de estilo Beaux-Arts, tem uma fachada de colunas de calcário na Front Street e um grande salão de bilhetes com teto abobadado de azulejos. Embaixo, o shopping subterrâneo dá acesso à rede PATH, os túneis que levam a dezenas de prédios do centro sem sair no frio.",

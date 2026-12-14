@@ -8,11 +8,11 @@ geral: [
 ],
 cidades: {
 toronto: [
-  { n: "Toronto Premium Outlets", id: "outlet", tipo: "Outlet · opcional, quando der",
+  { n: "Toronto Premium Outlets", id: "outlet", tipo: "Outlet · dia 1, de carro",
     ver: "Shopping outlet a céu aberto em Halton Hills, a oeste de Toronto, com mais de 130 lojas de marca (Coach, Michael Kors, Kate Spade, Arc'teryx, Lululemon, Nike, Tommy Hilfiger) e descontos de 25% a 65%.",
     hr: "Segunda a sexta 10h–21h, sábado 9h30–21h, domingo 11h–19h.",
-    como: "Uber ou táxi: 40 a 60 min do centro (C$85–110 por trecho). Há também ônibus de compras saindo da Union Station (King Tours, com reserva) ou trem GO até Lisgar + ônibus 21 de Milton.",
-    dica: "Não está em nenhum dia do roteiro. Janelas possíveis: dia 3 no fim da tarde, saindo do Eaton Centre por volta das 16h30 (dá umas 3 horas de lojas até as 21h), ou trocar pelo outlet de Montreal, que tem mais dias livres. Cadastro gratuito no VIP Shopper Club dá cupons extras." },
+    como: "De carro, direto do aeroporto: cerca de 30 min. Do outlet ao centro, 45 min a 1h.",
+    dica: "No dia 1, com as malas no porta-malas, fora da vista; saiam por volta das 15h30 para fugir do trânsito. Vocês vão só com mala de mão: o que comprarem precisa caber nela, ou paguem uma mala despachada na volta (US$ 75 na Delta)." },
   { n: "CF Toronto Eaton Centre", id: "eaton", tipo: "Shopping no centro",
     ver: "O maior shopping do centro, com mais de 230 lojas sob uma galeria de vidro entre a Queen e a Dundas: Simons, Aritzia, Roots, Lululemon, Apple, Nike, Zara e lojas de departamento.",
     hr: "Em geral 10h–21h (domingo fecha mais cedo). Confira no site do shopping.",
@@ -29,7 +29,7 @@ toronto: [
     hr: "A partir das 11h.", como: "No trajeto do dia 3, entre a Casa Loma e a AGO.", dica: "Algumas lojas aceitam só dinheiro." },
   { n: "St. Lawrence Market", id: "stlaw", tipo: "Mercado de comida",
     ver: "Xarope de bordo, mostardas, queijos canadenses, chás e doces para levar.",
-    hr: "Terça a sábado; fecha domingo e segunda.", como: "No dia 1.", dica: "Os produtos de bordo saem mais em conta aqui do que nas lojas de suvenir." },
+    hr: "Terça a sábado; fecha domingo e segunda.", como: "No dia 4 (sexta), a 10 min a pé da Union Station.", dica: "Os produtos de bordo saem mais em conta aqui do que nas lojas de suvenir." },
   { n: "Rede PATH", tipo: "Galerias subterrâneas",
     ver: "Mais de 30 km de túneis com lojas e praças de alimentação ligando a Union Station aos prédios do centro financeiro.",
     hr: "Lojas em horário comercial; mais vazio no fim de semana.", como: "Entradas na Union Station, no Royal York e no Brookfield Place.", dica: "Ótimo para dias de neve forte." }
@@ -66,7 +66,7 @@ montreal: [
     ver: "Outlet a céu aberto com cerca de 80 lojas de marca (Nike, Polo Ralph Lauren, Michael Kors, Coach, Lacoste, Aritzia).",
     hr: "Em geral 10h–21h nos dias úteis e mais cedo no fim de semana. Confira no site.",
     como: "Autoestrada 15, saída 28, cerca de 40 min do centro de carro.",
-    dica: "Alternativa ao outlet de Toronto: Montreal tem mais tempo livre no roteiro." },
+    dica: "Opcional: com o carro de Montreal (qui 11 a dom 14), dá para ir no sábado à tarde, se quiserem." },
   { n: "Rue Sainte-Catherine", tipo: "Rua de lojas",
     ver: "A principal rua comercial da cidade, com lojas de departamento (Simons), marcas canadenses e internacionais.",
     hr: "Em geral 10h–21h; fim de semana mais cedo.", como: "Metrô McGill ou Peel.", dica: "" },
