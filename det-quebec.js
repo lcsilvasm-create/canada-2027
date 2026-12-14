@@ -131,15 +131,15 @@ onhoua: {
  txt: "O Site traditionnel huron Onhoüa Chetek8e é uma vila huron-wendat reconstituída em Wendake, a comunidade dos Huron-Wendat ao norte de Quebec. Um guia com roupa tradicional conduz a visita pela casa longa (yänonchia), a cabana do xamã e a tenda de defumação, contando como os Wendat viviam antes da chegada dos europeus e como vivem hoje. A sociedade wendat era matrilinear: as mães de clã tomavam as grandes decisões da vida doméstica.",
  dest: ["A casa longa, moradia coletiva de várias famílias", "Explicações do guia sobre clãs, alimentação e crenças", "A loja Le Huron, com artesanato de várias nações", "O bairro antigo de Wendake e a queda Kabir Kouba, a poucos minutos"],
  hist: "Os Huron-Wendat se estabeleceram na região de Quebec no século XVII, depois de deixarem o sul de Ontário. Wendake é a comunidade deles desde 1697; o sítio tradicional existe há cerca de 30 anos.",
- como: "575 rue Chef Stanislas-Koska, Wendake. Táxi ou Uber de cerca de 20 min a partir do Vieux-Québec. Do sítio até o Hôtel de Glace, em Valcartier, são cerca de 20 min.",
- dic: "Reservem a visita guiada com pelo menos 24h de antecedência (o site pede cartão na reserva). A visita é ao ar livre: roupa de neve completa. O Musée huron-wendat, ali perto, fecha às segundas e terças até 20/jun/2027, por isso não entra neste dia.",
+ como: "575 rue Chef Stanislas-Koska, Wendake, cerca de 20 min de carro do centro. Do sítio até a Chute Montmorency são cerca de 30 min.",
+ dic: "Reservem a visita guiada com pelo menos 24h de antecedência (o site pede cartão na reserva). A visita é ao ar livre: roupa de neve completa. O Musée huron-wendat, ali perto, fecha às segundas e terças até 20/jun/2027.",
  kid: "A casa longa e as histórias do guia costumam prender a atenção das crianças."
 },
 glace: {
  txt: "O Hôtel de Glace é um hotel feito inteiramente de gelo e neve, reconstruído todo inverno com um tema novo. A visita percorre suítes esculpidas, a capela onde há casamentos, o grande salão e o bar, onde os drinques são servidos em copos de gelo. Lá dentro a temperatura fica entre −4 e −5 °C o tempo todo, e as luzes coloridas transformam as esculturas à noite.",
  dest: ["As suítes temáticas esculpidas por artistas", "A capela de gelo", "O bar de gelo, com drinques em copo de gelo", "O grande salão iluminado à noite", "O escorregador de gelo"],
  hist: "Aberto pela primeira vez em 2001, é o único hotel de gelo da América do Norte. A cada temporada usa milhares de blocos de gelo e dezenas de milhares de toneladas de neve; desde 2017 é montado no Village Vacances Valcartier.",
- como: "De carro, cerca de 30 min de Quebec, ou cerca de 20 min saindo de Wendake. Há também ônibus regular saindo do centro.",
+ como: "De carro, cerca de 30 min de Quebec. Há também ônibus regular saindo do centro.",
  dic: "A temporada 2027 vai até 21 de março. Visitem no fim da tarde para ver de dia e acender as luzes; a partir das 20h as suítes ficam só para os hóspedes. Quem dormir lá recebe saco de dormir para frio extremo.",
  kid: "Crianças adoram o escorregador e as esculturas iluminadas."
 }
