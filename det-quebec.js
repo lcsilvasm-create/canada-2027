@@ -37,10 +37,10 @@ basil_qc: {
 },
 seminaire: {
  txt: "O Séminaire de Québec é um conjunto de prédios históricos com pátios internos ao lado da basílica, o berço da educação francesa na América. Hoje abriga o Musée de l'Amérique francophone, que conta a história dos francófonos no continente, e partes da antiga Universidade Laval.",
- dest: ["O pátio interno com o relógio de sol", "A capela do Séminaire", "Exposições do Musée de l'Amérique francophone"],
+ dest: ["O pátio interno com o relógio de sol", "A fachada do século XVII ao lado da basílica"],
  hist: "Fundado em 1663 pelo bispo François de Laval para formar padres. Em 1852 deu origem à Universidade Laval, a primeira universidade francófona da América do Norte, que depois se mudou para o subúrbio.",
  como: "Entrada pela rue Sainte-Famille ou pelo pátio ao lado da basílica.",
- dic: "O museu é administrado pelo Musée de la civilisation; confiram horários e se o mesmo ingresso vale para os dois."
+ dic: "O Musée de l'Amérique francophone está fechado para a obra do novo complexo do Séminaire; a visita fica no pátio e na fachada. Confiram no site do Musée de la civilisation se reabriu antes da viagem."
 },
 tresor: {
  txt: "A rue du Trésor é uma viela estreita e coberta de gravuras, aquarelas e desenhos de Quebec pendurados nas paredes, vendidos pelos próprios artistas. Liga a Place d'Armes à rue de Buade e é passagem obrigatória entre o Château Frontenac e a basílica.",
