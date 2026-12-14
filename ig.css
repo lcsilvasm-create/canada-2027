@@ -149,10 +149,10 @@ nav.tabs button[aria-current=true] svg { stroke-width: 2.4; }
 /* ---------- Roteiro = Destinos + dias ---------- */
 #v-roteiro { padding-top: 0; }
 #v-roteiro .pg { padding: 0 0 32px; max-width: none; }
-.dest-hero { min-height: calc(var(--st) + 330px); display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--st) + 14px) 20px 22px; }
+.dest-hero { min-height: calc(var(--st) + 400px); display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--st) + 14px) 20px 22px; }
 .dest-hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--veu-base) 45%, transparent) 0%, transparent 30%, var(--veu) 100%); }
-.dest-hero img { object-position: 50% 30%; }
-.dest-hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--veu-base) 35%, transparent) 0%, transparent 22%, transparent 50%, color-mix(in srgb, var(--veu-base) 55%, transparent) 75%, var(--veu) 100%) !important; }
+.dest-hero img { object-position: 50% 100%; }
+.dest-hero::after { background: linear-gradient(180deg, transparent 0%, transparent 82%, var(--veu) 100%) !important; }
 .dest-barra { display: flex; align-items: center; justify-content: space-between; }
 .dest-barra .logo { height: 40px; width: auto; display: block; }
 .dest-hero h1 { margin: 8px 0 12px; font: 900 88px/.88 var(--display); letter-spacing: -.01em; text-transform: uppercase; text-shadow: var(--sombra-texto); }
