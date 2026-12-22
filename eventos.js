@@ -61,7 +61,7 @@ window.GUIA.EVENTOS = {
     { dia: 11, c: "montreal", tipo: "Hóquei · feminino", t: "Montréal Victoire × Minnesota Frost", hr: "sex 12/mar · 19h", onde: "Place Bell (Laval)", q: "Place Bell, Laval",
       ver: "Liga profissional feminina (PWHL). A Victoire é a campeã de 2026. Ingresso bem mais barato que a NHL e torcida animada: ótimo programa com a Sofia.",
       como: "De carro, uns 25 min do centro (estacionamento na arena), ou metrô laranja até Montmorency (última estação, uns 35 min) e 10 min a pé.",
-      dica: "Na revenda havia ingressos a partir de cerca de C$ 34 em dezembro.", link: "https://www.thepwhl.com/en/montreal-victoire" }
+      dica: "Na revenda havia ingressos a partir de cerca de C$ 34 em dezembro. Nesse dia vocês vão ao Parc Oméga e a Montebello; só dá se voltarem a Montreal até umas 17h, e fica apertado.", link: "https://www.thepwhl.com/en/montreal-victoire" }
   ],
   sempre: {
     toronto: [["St. Lawrence Market", "Mercado coberto de comida, de terça a sábado (fecha domingo e segunda). Almoço no dia 4 (sexta), antes do trem.", "stlaw"]],

@@ -102,12 +102,28 @@ jardin: {
  dic: "Em fins de fevereiro e março costuma haver a exposição de borboletas soltas nas estufas (Papillons en liberté); confiram se vai coincidir."
 },
 cabane: {
- txt: "Ir a uma cabane à sucre é a experiência gastronômica mais típica do fim do inverno no Quebec. É uma casa rústica no meio de um bosque de bordos, onde se ferve a seiva para fazer o xarope e se serve um banquete tradicional: sopa de ervilha, feijão cozido, presunto ao xarope, omelete, oreilles de crisse (torresmo frito), batatas, panquecas e torta de açúcar, tudo regado a xarope de bordo. A sobremesa é a tire: xarope quente derramado sobre a neve e enrolado num palito de madeira.",
- dest: ["A refeição farta no estilo de banquete", "A tire sur la neige", "A casa de evaporação, onde se vê a seiva virar xarope", "Passeios de carroça ou trenó e música folclórica em algumas cabanes"],
- hist: "O xarope de bordo era produzido pelos povos indígenas muito antes da chegada dos europeus. São necessários cerca de 40 litros de seiva para fazer 1 litro de xarope. A temporada, o temps des sucres, vai de março a abril, quando os dias ficam acima de zero e as noites abaixo.",
- como: "De carro, cerca de 1 hora de Montreal até Rigaud (Sucrerie de la Montagne).",
- dic: "Reservem com antecedência, principalmente no fim de semana. Confirmem se a casa está aberta na sexta 12/3. A Sucrerie de la Montagne funciona o ano todo e é das mais tradicionais.",
- kid: "A tire na neve é a parte preferida das crianças."
+ txt: "A Sucrerie de la Montagne é uma das cabanes à sucre mais tradicionais do Quebec, no alto do Mont Rigaud, no meio de um bosque de bordos centenários. É uma vila rústica de casas de madeira com lareiras de pedra, armazém geral, padaria de forno a lenha e trilhas pelo bosque. Quem reserva faz o banquete típico com música ao vivo e termina com a tire sur la neige. Aqui a ideia é só uma parada rápida, sem refeição: dar uma volta, ver as construções e passar na loja.",
+ dest: ["O armazém geral (Magasin Général), com produtos de bordo e lembranças", "A padaria de pedra, com pão de forno a lenha", "As casas de madeira e a casa de evaporação, onde a seiva vira xarope", "Uma volta curta pelas trilhas do bosque de bordos"],
+ hist: "Fundada em 1978 por Pierre Faucher, funciona o ano todo, o que é raro entre as cabanes. O xarope de bordo já era feito pelos povos indígenas antes da chegada dos europeus; são necessários cerca de 40 litros de seiva para 1 litro de xarope. A temporada, o temps des sucres, vai de março a abril.",
+ como: "300 chemin Saint-Georges, Rigaud. Na volta de Montebello, cerca de 50 min por Hawkesbury e pela estrada 40; de lá, cerca de 1 hora até Montreal.",
+ dic: "Entrar, estacionar e visitar a loja não custa nada; só a refeição é paga, com reserva. Cheguem entre os turnos (11h–15h e 16h–21h) para pegar menos movimento. Liguem antes para confirmar: (450) 451-0831. A charrete e a música só acontecem com grupos grandes.",
+ kid: "Se houver venda avulsa, a Sofia pode provar a tire na neve sem precisar do banquete."
+},
+omega: {
+ txt: "O Parc Oméga é um parque de vida selvagem onde se faz um percurso de cerca de 12 km dentro do próprio carro, entre lagos, campos e florestas, com os animais soltos em grandes áreas. No inverno, com neve, é ainda mais bonito: cervos, alces (wapitis), bisões, javalis, raposas e lobos aparecem com facilidade. Os cervos chegam até a janela do carro para comer cenoura. Há paradas com observatório dos lobos, uma fazenda antiga e a Maison du Parc, com restaurante.",
+ dest: ["Os cervos que vêm comer cenoura na janela", "Os lobos e lobos-árticos, com a pelagem grossa de inverno", "Bisões e wapitis no meio da neve", "O observatório dos lobos e a terra dos pioneiros, com a fazenda antiga", "A Maison du Parc, cabana de troncos com restaurante e loja"],
+ hist: "O parque reúne a fauna da América do Norte numa reserva de cerca de 890 hectares nas colinas ao norte de Montebello, na região do Outaouais. Só os ursos não aparecem no inverno: estão hibernando.",
+ como: "399 route 323 Nord, Montebello. Cerca de 1h40 de Montreal pela estrada 50. O parque recomenda carro com pneus de inverno.",
+ dic: "Comprem o ingresso online e confiram o horário de março de 2027 na bilheteria (no último inverno publicado: 10h–17h, entrada até 16h). Não aceitam American Express. Comprem cenouras na entrada. Os lobos recebem comida ao meio-dia, às 14h e às 16h. Mantenham as janelas fechadas perto dos bisões e dos alces: eles às vezes dão cabeçada no carro. Confiram se o seguro da Avis cobre esse tipo de dano.",
+ kid: "Dar cenoura aos cervos pela janela costuma ser o ponto alto do dia para as crianças."
+},
+montebello: {
+ txt: "O Fairmont Le Château Montebello é um hotel histórico à beira do rio Ottawa, construído inteiro com troncos de cedro vermelho e chamado de maior cabana de troncos do mundo. O coração do prédio é o saguão em forma de estrela, com uma lareira de pedra de seis lados no centro e o teto de vigas de madeira. Vale almoçar no restaurante Aux Chantignoles e tomar um chocolate quente ao lado da lareira.",
+ dest: ["O saguão e a grande lareira de pedra de seis lados", "O almoço no Aux Chantignoles", "O bar Le Foyer, ao lado da lareira", "A vista do rio Ottawa congelado"],
+ hist: "Foi erguido em 1930, em cerca de quatro meses, com uns 10 mil troncos de cedro trazidos da Colúmbia Britânica. Por 40 anos foi o clube privado Seigniory Club; virou hotel aberto ao público em 1970 e recebeu a reunião do G7 em 1981.",
+ como: "392 rue Notre-Dame, Montebello, a cerca de 5 min do Parc Oméga.",
+ dic: "Reservem o almoço (12h–14h) no Aux Chantignoles pelo OpenTable ou pelo +1 819-423-1224. O estacionamento é à parte. A visita histórica guiada só acontece aos sábados; na sexta, andem pelo saguão por conta própria.",
+ kid: "A lareira gigante e o prédio de troncos parecem saídos de um filme."
 },
 yul: {
  txt: "O Aeroporto Internacional Montréal-Trudeau fica a cerca de 20 km do centro. Para voos aos EUA há pré-imigração americana no próprio aeroporto: vocês passam pela imigração dos EUA em Montreal e chegam a Atlanta como voo doméstico, o que facilita a conexão para o Rio.",
