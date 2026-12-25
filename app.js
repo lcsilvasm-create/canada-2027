@@ -747,7 +747,7 @@ function renderConf() {
     <h2>Usar sem internet</h2><div class="card"><p>${ok ? "Último download completo: " + new Date(ok.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + " (" + ok.n + " arquivos)." : "Ainda não baixado. Com Wi-Fi, toque no botão: guarda o mapa das 4 cidades e dos passeios, as fotos, as rotas e a previsão."}</p>
     <div class="bar"><i id="pbar"></i></div><p class="note" id="pmsg"></p>
     <button class="btn" id="baixar">${ok ? "Atualizar dados offline" : "Baixar para offline"}</button></div>
-    <h2>Dados pessoais da viagem</h2><div class="card"><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens, códigos de reserva e voos)." : "Ainda não carregados neste aparelho."}</p>
+    <h2>Dados pessoais da viagem</h2><div class="card"><p>${PRIV ? "Guardados neste aparelho (endereços das hospedagens, códigos de reserva, carros e voos)." : "Ainda não carregados neste aparelho."}</p>
     <p class="note">Copie o link pessoal (o que termina em #dados=…) e cole aqui.</p>
     <input id="linkdados" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link pessoal" style="width:100%;box-sizing:border-box;min-height:44px;margin:4px 0 10px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:transparent;color:inherit">
     <button class="btn" id="colardados">${PRIV ? "Substituir dados" : "Guardar dados"}</button><p class="note" id="dmsg"></p></div>
