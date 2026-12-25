@@ -404,7 +404,7 @@ async function calculaRota(n, c) {
   const d = G.DIAS.find(x => x.n === n), sd = stopsDoDia(d, c);
   if (!sd || sd.s.length < 2) return false;
   const coords = sd.s.map(id => BY[id].lon.toFixed(5) + "," + BY[id].lat.toFixed(5)).join(";");
-  const perfil = sd.m === "car" ? "routed-car" : "routed-foot";
+  const perfil = sd.m === "foot" ? "routed-foot" : "routed-car";
   try {
     const r = await fetch(`https://routing.openstreetmap.de/${perfil}/route/v1/driving/${coords}?overview=full&geometries=geojson`);
     if (!r.ok) return false;
@@ -424,7 +424,7 @@ function linkGoogleDia(n, c) {
   if (!sd || sd.s.length < 2) return null;
   const q = id => encodeURIComponent(BY[id].q || (BY[id].lat + "," + BY[id].lon));
   const s = sd.s, mid = s.slice(1, -1).slice(0, 8);
-  return `https://www.google.com/maps/dir/?api=1&origin=${q(s[0])}&destination=${q(s[s.length - 1])}${mid.length ? "&waypoints=" + mid.map(q).join("%7C") : ""}&travelmode=${sd.m === "car" ? "driving" : "walking"}`;
+  return `https://www.google.com/maps/dir/?api=1&origin=${q(s[0])}&destination=${q(s[s.length - 1])}${mid.length ? "&waypoints=" + mid.map(q).join("%7C") : ""}&travelmode=${sd.m === "car" ? "driving" : sd.m === "bus" ? "transit" : "walking"}`;
 }
 
 /* ---------- topo do mapa ---------- */
@@ -441,7 +441,7 @@ function renderTopo() {
   const d = G.DIAS.find(x => x.n === dia);
   const r = ls.get(chaveR(dia, cidade), null);
   const g = linkGoogleDia(dia, cidade);
-  $("#dayinfo").innerHTML = `<p><b>${esc(d.t)}</b><br><small>${r ? (r.m === "car" ? "De carro " : "A pé ") + fmtKm(r.dist) + " · " + fmtMin(r.dur) + " de deslocamento" : "Rota aproximada (linha tracejada) até calcular com internet"}</small></p>${(stopsDoDia(d, cidade) || { s: [] }).s.length > 1 ? `<button class="navg" id="navg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 18.5-7.5-4.2-7.5 4.2z"/></svg>Navegar</button>` : ""}${ruasDoDia(d, cidade).map(k => `<button class="go rr" data-rr="${k}" title="${esc(G.RUAS[k].n)}">Rua a rua</button>`).join("")}${g ? `<a class="go" href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a>` : ""}`;
+  $("#dayinfo").innerHTML = `<p><b>${esc(d.t)}</b><br><small>${r ? (r.m === "car" ? "De carro " : r.m === "bus" ? "De ônibus e táxi " : "A pé ") + fmtKm(r.dist) + " · " + fmtMin(r.dur) + " de deslocamento" : "Rota aproximada (linha tracejada) até calcular com internet"}</small></p>${(stopsDoDia(d, cidade) || { s: [] }).s.length > 1 ? `<button class="navg" id="navg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 18.5-7.5-4.2-7.5 4.2z"/></svg>Navegar</button>` : ""}${ruasDoDia(d, cidade).map(k => `<button class="go rr" data-rr="${k}" title="${esc(G.RUAS[k].n)}">Rua a rua</button>`).join("")}${g ? `<a class="go" href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a>` : ""}`;
   document.querySelectorAll("#dayinfo [data-rr]").forEach(b => b.onclick = () => abreRua(b.dataset.rr));
   const nb = $("#navg"); if (nb) nb.onclick = () => window.navegar && window.navegar({ dia, cidade });
   const on = document.querySelector("#dayrow .chip[aria-pressed=true]");
@@ -466,7 +466,7 @@ function abre(id, voa = true) {
     const i = sd.s.indexOf(id);
     if (i < 1 || !r.legs[i - 1]) return "";
     const [m, s] = r.legs[i - 1];
-    return `<dt>Do ponto anterior do dia</dt><dd>${fmtKm(m)}, cerca de ${fmtMin(s)} ${r.m === "car" ? "de carro" : "a pé"}</dd>`;
+    return `<dt>Do ponto anterior do dia</dt><dd>${fmtKm(m)}, cerca de ${fmtMin(s)} ${r.m === "car" ? "de carro" : r.m === "bus" ? "de ônibus ou táxi" : "a pé"}</dd>`;
   })();
   const D = (window.DET || {})[id] || {};
   const fato = (t, v) => v ? `<span><b>${t}</b>${esc(v)}</span>` : "";

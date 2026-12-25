@@ -110,28 +110,14 @@ montmorency: {
  txt: "A Chute Montmorency é uma cachoeira de 83 metros, mais alta que Niagara, a 15 minutos do centro de Quebec. No inverno o borrifo congela e forma ao pé da queda um cone de gelo, o pain de sucre (pão de açúcar), que às vezes chega a 30 metros. Uma ponte suspensa passa exatamente sobre o topo da queda, e escadarias e um teleférico ligam a base ao alto.",
  dest: ["A ponte suspensa sobre a queda", "O pain de sucre, o cone de gelo", "Mirantes na base e no topo", "O Manoir Montmorency, com restaurante e vista", "Escaladores no gelo nas paredes congeladas"],
  hist: "O Manoir Montmorency foi construído para o governador e serviu, nos anos 1790, de residência ao príncipe Eduardo, duque de Kent, pai da rainha Vitória. A cachoeira foi batizada por Champlain em homenagem ao duque de Montmorency, vice-rei da Nova França.",
- como: "De carro, 15 min pela autoestrada 440. Estacionamento principal na base (La Manufacture).",
+ como: "Métrobus 800 sentido Beauport: desçam no ponto 3473 (des Rapides), a poucos minutos a pé do alto da cachoeira, ou sigam até o Terminus Chute-Montmorency, na base (La Manufacture). Volta pelo mesmo 800.",
  dic: "Comprem o acesso diário online. O teleférico e a escadaria panorâmica podem fechar no inverno; a ponte do topo normalmente fica acessível. Calçado antiderrapante."
-},
-steanne: {
- txt: "A Basilique Sainte-Anne-de-Beaupré é um dos santuários de peregrinação mais importantes da América do Norte, recebendo centenas de milhares de visitantes por ano. A basílica, em pedra clara e estilo neorromânico, tem o teto coberto de mosaicos dourados, vitrais enormes e pilhas de muletas deixadas por fiéis que se diziam curados.",
- dest: ["Os mosaicos dourados das abóbadas", "Os vitrais", "As muletas e ex-votos na entrada", "A Scala Santa, escada que os peregrinos sobem de joelhos"],
- hist: "A devoção começou em 1658, quando marinheiros bretões que sobreviveram a uma tempestade prometeram uma capela a Santa Ana. A basílica atual foi erguida a partir de 1923, depois que um incêndio destruiu a anterior em 1922, e foi consagrada em 1976.",
- como: "De carro, cerca de 30 min de Quebec, seguindo depois de Montmorency pela estrada 138.",
- dic: "Entrada livre; toda coberta. Banheiros e lanchonete no centro de acolhida."
-},
-orleans: {
- txt: "A Île d'Orléans é uma ilha rural no meio do rio São Lourenço, ligada ao continente por uma ponte, com seis vilarejos antigos, igrejas de pedra, fazendas e casas do tempo da Nova França. É conhecida pelos produtos locais: xarope e doces de bordo, cidra de gelo, vinhos, queijos, chocolates e geleias de frutas.",
- dest: ["Chocolaterie de l'Île d'Orléans", "Vinícolas e cidrerias com degustação de cidra de gelo", "Igrejas de pedra de Saint-Pierre e Sainte-Famille", "Espace Félix-Leclerc, sobre o cantor e poeta que viveu na ilha", "Vista das casas de fazenda e do rio congelado"],
- hist: "Foi uma das primeiras áreas colonizadas da Nova França, a partir de 1636; muitas famílias quebequenses descendem dos primeiros colonos da ilha. A ponte é de 1935. O cantor Félix Leclerc a celebrou em canções e está enterrado ali.",
- como: "De carro, ponte da Île d'Orléans, logo depois de Montmorency (5 min).",
- dic: "Atenção: muitos produtores da ilha só abrem de maio a outubro. Em março, confiram antes quais funcionam (a chocolateria e algumas cidrerias costumam abrir o ano todo)."
 },
 onhoua: {
  txt: "O Site traditionnel huron Onhoüa Chetek8e é uma vila huron-wendat reconstituída em Wendake, a comunidade dos Huron-Wendat ao norte de Quebec. Um guia com roupa tradicional conduz a visita pela casa longa (yänonchia), a cabana do xamã e a tenda de defumação, contando como os Wendat viviam antes da chegada dos europeus e como vivem hoje. A sociedade wendat era matrilinear: as mães de clã tomavam as grandes decisões da vida doméstica.",
  dest: ["A casa longa, moradia coletiva de várias famílias", "Explicações do guia sobre clãs, alimentação e crenças", "A loja Le Huron, com artesanato de várias nações", "O bairro antigo de Wendake e a queda Kabir Kouba, a poucos minutos"],
  hist: "Os Huron-Wendat se estabeleceram na região de Quebec no século XVII, depois de deixarem o sul de Ontário. Wendake é a comunidade deles desde 1697; o sítio tradicional existe há cerca de 30 anos.",
- como: "575 rue Chef Stanislas-Koska, Wendake, cerca de 20 min de carro do centro. Do sítio até a Chute Montmorency são cerca de 30 min.",
+ como: "575 rue Chef Stanislas-Koska, Wendake, cerca de 20 min de táxi ou Uber do centro. Peçam a volta pelo app ainda dentro da vila.",
  dic: "Reservem a visita guiada com pelo menos 24h de antecedência (o site pede cartão na reserva). A visita é ao ar livre: roupa de neve completa. O Musée huron-wendat, ali perto, fecha às segundas e terças até 20/jun/2027.",
  kid: "A casa longa e as histórias do guia costumam prender a atenção das crianças."
 },
@@ -139,7 +125,7 @@ glace: {
  txt: "O Hôtel de Glace é um hotel feito inteiramente de gelo e neve, reconstruído todo inverno com um tema novo. A visita percorre suítes esculpidas, a capela onde há casamentos, o grande salão e o bar, onde os drinques são servidos em copos de gelo. Lá dentro a temperatura fica entre −4 e −5 °C o tempo todo, e as luzes coloridas transformam as esculturas à noite.",
  dest: ["As suítes temáticas esculpidas por artistas", "A capela de gelo", "O bar de gelo, com drinques em copo de gelo", "O grande salão iluminado à noite", "O escorregador de gelo"],
  hist: "Aberto pela primeira vez em 2001, é o único hotel de gelo da América do Norte. A cada temporada usa milhares de blocos de gelo e dezenas de milhares de toneladas de neve; desde 2017 é montado no Village Vacances Valcartier.",
- como: "De carro, cerca de 30 min de Quebec. Há também ônibus regular saindo do centro.",
+ como: "Cerca de 30 min do centro, de táxi ou Uber. Há também a navete oficial Unitours, que sai do Vieux-Québec (10 rue Sainte-Anne, em frente ao Musée du Fort) e leva cerca de 45 min; em 2026, nesse período, saía às 9h e 12h30 e voltava às 11h15 e 14h45.",
  dic: "A temporada 2027 vai até 21 de março. Visitem no fim da tarde para ver de dia e acender as luzes; a partir das 20h as suítes ficam só para os hóspedes. Quem dormir lá recebe saco de dormir para frio extremo.",
  kid: "Crianças adoram o escorregador e as esculturas iluminadas."
 }
