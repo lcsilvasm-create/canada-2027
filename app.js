@@ -90,6 +90,7 @@ function mostra(v) {
   if (v !== "mapa") fechaSheet();
   if (v === "mapa" && map) setTimeout(() => map.resize(), 50);
   if (v === "tempo") renderTempo();
+  if (v === "rateio" && window.RATEIO) RATEIO.render($("#rateio"), cabPg("Rateio"));
   if (v === "conf") { renderConf(); novo.scrollTop = 0; }
 }
 document.addEventListener("click", e => {
@@ -716,28 +717,20 @@ function icone(c, s = 40) {
 }
 const WMO = c => c === 0 ? "céu limpo" : c <= 2 ? "poucas nuvens" : c === 3 ? "nublado" : c <= 48 ? "neblina" : c <= 57 ? "garoa" : c <= 67 ? "chuva" : c <= 77 ? "neve" : c <= 82 ? "pancadas" : c <= 86 ? "neve forte" : "tempestade";
 async function atualizaTempo() {
-  const ks = Object.keys(G.CIDADES);
-  const lat = ks.map(k => G.CIDADES[k].centro[1]).join(","), lon = ks.map(k => G.CIDADES[k].centro[0]).join(",");
-  try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum&timezone=America%2FToronto&forecast_days=7`);
-    if (!r.ok) return false;
-    let j = await r.json(); if (!Array.isArray(j)) j = [j];
-    ls.set("tempo", { t: Date.now(), d: Object.fromEntries(ks.map((k, i) => [k, j[i]])) });
-    return true;
-  } catch (e) { return false; }
+  const d = await WX.buscar(G.CIDADES);
+  if (d) ls.set("tempo2", { t: Date.now(), d });
+  return !!d;
+}
+function estadias() {
+  const o = {};
+  Object.keys(G.CIDADES).forEach(k => { const ds = G.DIAS.filter(d => d.c === k).map(d => d.dt).sort(); if (ds.length) o[k] = `${+ds[0].slice(8)} a ${+ds[ds.length - 1].slice(8)}/mar`; });
+  return o;
 }
 function renderTempo() {
-  const w = ls.get("tempo", null);
-  const dias = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
-  $("#tempo").innerHTML = `${cabPg("Tempo")}<p class="lead">${w ? "Atualizado em " + new Date(w.t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + (navigator.onLine ? "" : " · sem internet, mostrando o último") : "Abra com internet para carregar a previsão."}</p>` +
-    Object.entries(G.CIDADES).map(([k, c]) => {
-      const x = w && w.d[k];
-      const cl = G.CLIMA[k];
-      return `<div class="card"><b>${esc(c.nome)}</b>` + (x && x.current ? `<div class="now">${icone(x.current.weather_code, 52)}<span class="big">${Math.round(x.current.temperature_2m)}°</span><span>${WMO(x.current.weather_code)}<br><span class="note">sensação ${Math.round(x.current.apparent_temperature)}° · vento ${Math.round(x.current.wind_speed_10m)} km/h</span></span></div>
-      <div class="wx">${x.daily.time.map((t, i) => { const dt = new Date(t + "T12:00"); return `<div>${dias[dt.getDay()]} ${dt.getDate()}${icone(x.daily.weather_code[i], 34)}<b>${Math.round(x.daily.temperature_2m_max[i])}° / ${Math.round(x.daily.temperature_2m_min[i])}°</b>${WMO(x.daily.weather_code[i])}${x.daily.snowfall_sum[i] > 0 ? `<br>neve ${String(x.daily.snowfall_sum[i]).replace(".", ",")} cm` : ""}</div>`; }).join("")}</div>` : "") +
-      `<p class="note">Média de março: máx. ${cl[0]} °C, mín. ${cl[1]} °C.</p></div>`;
-    }).join("") +
-    `<p class="note">Previsão: Open-Meteo. Para guardar a previsão e os mapas sem internet, use a engrenagem (Configurações) no alto da tela.</p>`;
+  const hj = new Date(), md = String(hj.getMonth() + 1).padStart(2, "0") + "-" + String(hj.getDate()).padStart(2, "0");
+  const dHoje = hj.getFullYear() === 2027 ? G.DIAS.find(d => d.dt.slice(5) === md) : null;
+  WX.render($("#tempo"), ls.get("tempo2", null), { cidades: G.CIDADES, clima: G.CLIMA, estadia: estadias(), botoes: btConf() + btTema(),
+    inicial: dHoje ? Object.keys(G.CIDADES).indexOf(dHoje.c) : null });
 }
 
 /* ---------- configurações ---------- */
@@ -848,7 +841,7 @@ renderRoteiro(); renderGuia(); renderTransp(); renderCompras(); renderEventos();
 /* o que o modo Navegar (nav.js) usa daqui */
 window.__cb = { G, P, BY, esc, ls, PAL, stopsDoDia, numera, fmtKm, fmtMin, TILEJSON, GLYPHS, get tema() { return tema; }, get C() { return C; }, get dia() { return dia; }, get cidade() { return cidade; } };
 if (!map) $("#v-mapa").insertAdjacentHTML("beforeend", `<p class="card" style="position:absolute;left:16px;right:16px;top:45%">O mapa não carregou. Abra uma vez com internet e use "Baixar para offline" na aba Tempo.</p>`);
-const w = ls.get("tempo", null);
+const w = ls.get("tempo2", null);
 if (navigator.onLine && (!w || Date.now() - w.t > 3 * 3600e3)) atualizaTempo();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.log("sw", e));
 if (navigator.onLine) setTimeout(() => guardaFotos().catch(() => {}), 4000);
