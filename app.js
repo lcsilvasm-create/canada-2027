@@ -86,7 +86,7 @@ function mostra(v) {
   const velho = document.querySelector(".view.on"), novo = $("#v-" + v);
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   if (velho && novo && velho !== novo) folhaPassa(novo, velho);
-  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v));
+  document.querySelectorAll("#tabs button,#mn-lista button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v));
   if (v !== "mapa") fechaSheet();
   if (v === "mapa" && map) setTimeout(() => map.resize(), 50);
   if (v === "tempo") renderTempo();
@@ -100,6 +100,41 @@ document.addEventListener("click", e => {
   mostra("conf");
 });
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => mostra(b.dataset.v));
+/* ---------- menu lateral (☰) com todas as abas ---------- */
+const MENU = [
+  ["roteiro", "Roteiro", '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'],
+  ["mapa", "Mapa", '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>'],
+  ["guia", "Guia", '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'],
+  ["transp", "Transporte", '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/>'],
+  ["rateio", "Rateio", '<path d="M5 12h14"/><circle cx="12" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.7" fill="currentColor" stroke="none"/>'],
+  ["compras", "Shopping", '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
+  ["eventos", "Eventos", '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 6v12" stroke-dasharray="2 2"/>'],
+  ["tempo", "Tempo", '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>'],
+  ["conf", "Configurações", '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>']
+];
+function abreMenu() {
+  const m = $("#menu"); if (!m) return;
+  const atual = (document.querySelector(".view.on") || {}).id || "";
+  $("#mn-lista").innerHTML = MENU.map(([v, t, ic], i) => `${i === 5 || i === 8 ? '<li class="mn-sep" aria-hidden="true"></li>' : ""}<li><button type="button" data-v="${v}" aria-current="${atual === "v-" + v}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${t}</span><i aria-hidden="true">›</i></button></li>`).join("");
+  m.hidden = false; void m.offsetWidth; m.classList.add("on");
+}
+function fechaMenu() {
+  const m = $("#menu"); if (!m || m.hidden) return;
+  m.classList.remove("on"); setTimeout(() => { if (!m.classList.contains("on")) m.hidden = true; }, 260);
+}
+window.fechaMenu = fechaMenu;
+document.addEventListener("click", e => {
+  if (!e.target.closest) return;
+  if (e.target.closest("[data-menu]")) {
+    const ab = $("#abertura"); if (ab && !ab.hidden) { ab.hidden = true; try { sessionStorage.setItem("abriu", "1"); } catch (x) {} }
+    if (window.fechaNav) window.fechaNav();
+    abreMenu(); return;
+  }
+  if (e.target.closest("[data-mnx]")) { fechaMenu(); return; }
+  const it = e.target.closest("#mn-lista button[data-v]");
+  if (it) { const v = it.dataset.v; fechaMenu(); mostra(v); const nv = $("#v-" + v); if (nv) nv.scrollTop = 0; }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechaMenu(); });
 
 /* ---------- estilo próprio do mapa ---------- */
 /* paleta iGuide: Dia (neve) e Noite */
@@ -565,8 +600,9 @@ const imgIG = (k, extra = "") => `<img src="${FOTO_IG[k][0]}" alt="${esc(FOTO_IG
 const LUA = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 const btTema = (x = "") => `<button class="ig-tema${x}" type="button" data-tema aria-label="${tema === "noite" ? "Ativar modo dia" : "Ativar modo noturno"}"><svg class="so-neve" viewBox="0 0 24 24" aria-hidden="true">${LUA}</svg><svg class="so-noite" viewBox="0 0 24 24" aria-hidden="true">${SOL}</svg></button>`;
 const ENGR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+const btMenu = (x = "") => `<button class="ig-tema${x}" type="button" data-menu aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
 const btConf = (x = "") => `<button class="ig-tema${x}" type="button" data-conf aria-label="Configurações">${ENGR}</button>`;
-const cabPg = t => `<div class="pgcab"><h1>${t}</h1><div class="cabbt">${t === "Configurações" ? "" : btConf()}${btTema()}</div></div>`;
+const cabPg = t => `<div class="pgcab"><h1>${t}</h1><div class="cabbt">${btMenu()}${t === "Configurações" ? "" : btConf()}${btTema()}</div></div>`;
 const IC_TREM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>';
 function numera(ids) { const r = {}; let i = 0; ids.forEach(id => { if (r[id] == null) r[id] = BY[id].k === "h" ? "H" : String(++i); }); return r; }
 
@@ -576,7 +612,7 @@ function renderRoteiro() {
   const chip = (id, num, cls = "") => `<button class="st" data-id="${id}" data-d="${chip.d}"><i class="${cls}">${esc(num)}</i>${esc(BY[id].n)}</button>`;
   $("#roteiro").innerHTML =
     `<header class="dest-hero ig-foto"><img class="so-neve" src="arte/skyline-dia.svg" alt="Skyline ilustrado com a CN Tower, o Parlamento, a Notre-Dame, a torre Olímpica e o Château Frontenac na neve"><img class="so-noite" src="arte/skyline-noite.svg" alt="O mesmo skyline à noite, com aurora boreal">
-      <div class="dest-barra"><img class="logo so-neve" src="icons/logo-h-neve.svg" alt="iGuide Canada 2027"><img class="logo so-noite" src="icons/logo-h-noite.svg" alt="iGuide Canada 2027"><div class="cabbt">${btConf(" ig-tema--foto")}${btTema(" ig-tema--foto")}</div></div>
+      <div class="dest-barra"><img class="logo so-neve" src="icons/logo-h-neve.svg" alt="iGuide Canada 2027"><img class="logo so-noite" src="icons/logo-h-noite.svg" alt="iGuide Canada 2027"><div class="cabbt">${btMenu(" ig-tema--foto")}${btConf(" ig-tema--foto")}${btTema(" ig-tema--foto")}</div></div>
       <div><p class="rotulo">${G.DIAS.length} dias · ${ks.length} cidades · 2 a 14/mar</p><h1>Canadá</h1>
       <div class="fatos"><span>Capital Ottawa</span><span>CAD</span><span>Inglês · Francês</span></div></div>
     </header>
@@ -729,7 +765,7 @@ function estadias() {
 function renderTempo() {
   const hj = new Date(), md = String(hj.getMonth() + 1).padStart(2, "0") + "-" + String(hj.getDate()).padStart(2, "0");
   const dHoje = hj.getFullYear() === 2027 ? G.DIAS.find(d => d.dt.slice(5) === md) : null;
-  WX.render($("#tempo"), ls.get("tempo2", null), { cidades: G.CIDADES, clima: G.CLIMA, estadia: estadias(), botoes: btConf() + btTema(),
+  WX.render($("#tempo"), ls.get("tempo2", null), { cidades: G.CIDADES, clima: G.CLIMA, estadia: estadias(), botoes: btMenu() + btConf() + btTema(),
     inicial: dHoje ? Object.keys(G.CIDADES).indexOf(dHoje.c) : null });
 }
 
@@ -840,7 +876,7 @@ renderRoteiro(); renderGuia(); renderTransp(); renderCompras(); renderEventos();
 })();
 /* o que o modo Navegar (nav.js) usa daqui */
 window.__cb = { G, P, BY, esc, ls, PAL, stopsDoDia, numera, fmtKm, fmtMin, TILEJSON, GLYPHS, get tema() { return tema; }, get C() { return C; }, get dia() { return dia; }, get cidade() { return cidade; } };
-if (!map) $("#v-mapa").insertAdjacentHTML("beforeend", `<p class="card" style="position:absolute;left:16px;right:16px;top:45%">O mapa não carregou. Abra uma vez com internet e use "Baixar para offline" na aba Tempo.</p>`);
+if (!map) $("#v-mapa").insertAdjacentHTML("beforeend", `<p class="card" style="position:absolute;left:16px;right:16px;top:45%">O mapa não carregou. Abra uma vez com internet e use "Baixar para offline" em Configurações.</p>`);
 const w = ls.get("tempo2", null);
 if (navigator.onLine && (!w || Date.now() - w.t > 3 * 3600e3)) atualizaTempo();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.log("sw", e));
