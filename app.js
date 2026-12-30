@@ -384,7 +384,7 @@ function diasDaCidade(c) { return G.DIAS.filter(d => d.c === c || d.c2 === c); }
 
 function limpaMarkers() { markers.forEach(m => m.remove()); markers = []; }
 function desenhaDia() {
-  if (!map) return;
+  if (!map) { renderTopo(); return; }
   limpaMarkers();
   atualizaTransp();
   const d = G.DIAS.find(x => x.n === dia);
@@ -465,24 +465,40 @@ function linkGoogleDia(n, c) {
 
 /* ---------- topo do mapa ---------- */
 function renderTopo() {
-  $("#cityrow").innerHTML = Object.entries(G.CIDADES).map(([k, c]) => `<button class="chip" data-c="${k}" aria-pressed="${k === cidade}">${c.nome}</button>`).join("");
-  document.querySelectorAll("#cityrow .chip").forEach(b => b.onclick = () => {
+  const C = G.CIDADES, est = estadias(), SETA = '<svg class="dd-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>', OK = '<svg class="dd-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg>';
+  const dA = G.DIAS.find(x => x.n === dia);
+  $("#dd-c").innerHTML = `<button class="dd-bt" type="button" aria-haspopup="listbox" aria-expanded="false"><b>${esc(C[cidade].nome)}</b>${SETA}</button>
+    <div class="dd-lista" role="listbox" hidden>${Object.entries(C).map(([k, c]) => `<button type="button" role="option" data-c="${k}" aria-selected="${k === cidade}"><span><b>${esc(c.nome)}</b><small>${est[k] || ""}</small></span>${k === cidade ? OK : ""}</button>`).join("")}</div>`;
+  $("#dd-d").innerHTML = `<button class="dd-bt" type="button" aria-haspopup="listbox" aria-expanded="false"><b>Dia ${dA.n}</b><span>${esc(dA.lbl)}</span>${SETA}</button>
+    <div class="dd-lista" role="listbox" hidden>${diasDaCidade(cidade).map(d => `<button type="button" role="option" data-d="${d.n}" aria-selected="${d.n === dia}"><span><b>Dia ${d.n} · ${esc(d.lbl)}</b><small>${esc(d.t)}</small></span>${d.n === dia ? OK : ""}</button>`).join("")}</div>`;
+  document.querySelectorAll("#dd-c [data-c]").forEach(b => b.onclick = () => {
+    fechaDD(); if (b.dataset.c === cidade) return;
     cidade = b.dataset.c;
     const ds = diasDaCidade(cidade);
     if (!ds.some(d => d.n === dia)) dia = ds[0].n;
     ls.set("dia", dia); fechaSheet(); desenhaDia(); enquadra();
   });
-  $("#dayrow").innerHTML = diasDaCidade(cidade).map(d => `<button class="chip d" data-d="${d.n}" aria-pressed="${d.n === dia}"><b>Dia ${d.n}</b>${d.lbl}</button>`).join("");
-  document.querySelectorAll("#dayrow .chip").forEach(b => b.onclick = () => { dia = +b.dataset.d; ls.set("dia", dia); fechaSheet(); desenhaDia(); enquadra(); });
+  document.querySelectorAll("#dd-d [data-d]").forEach(b => b.onclick = () => { fechaDD(); dia = +b.dataset.d; ls.set("dia", dia); fechaSheet(); desenhaDia(); enquadra(); });
   const d = G.DIAS.find(x => x.n === dia);
   const r = ls.get(chaveR(dia, cidade), null);
   const g = linkGoogleDia(dia, cidade);
   $("#dayinfo").innerHTML = `<p><b>${esc(d.t)}</b><br><small>${r ? (r.m === "car" ? "De carro " : r.m === "bus" ? "De ônibus e táxi " : "A pé ") + fmtKm(r.dist) + " · " + fmtMin(r.dur) + " de deslocamento" : "Rota aproximada (linha tracejada) até calcular com internet"}</small></p>${(stopsDoDia(d, cidade) || { s: [] }).s.length > 1 ? `<button class="navg" id="navg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 18.5-7.5-4.2-7.5 4.2z"/></svg>Navegar</button>` : ""}${ruasDoDia(d, cidade).map(k => `<button class="go rr" data-rr="${k}" title="${esc(G.RUAS[k].n)}">Rua a rua</button>`).join("")}${g ? `<a class="go" href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a>` : ""}`;
   document.querySelectorAll("#dayinfo [data-rr]").forEach(b => b.onclick = () => abreRua(b.dataset.rr));
   const nb = $("#navg"); if (nb) nb.onclick = () => window.navegar && window.navegar({ dia, cidade });
-  const on = document.querySelector("#dayrow .chip[aria-pressed=true]");
-  if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
 }
+/* listas suspensas de cidade e dia */
+function fechaDD() { document.querySelectorAll(".dd").forEach(x => { x.classList.remove("on"); const l = x.querySelector(".dd-lista"); if (l) l.hidden = true; const b = x.querySelector(".dd-bt"); if (b) b.setAttribute("aria-expanded", "false"); }); }
+document.addEventListener("click", e => {
+  const bt = e.target.closest && e.target.closest(".dd-bt");
+  if (bt) {
+    const dd = bt.parentElement, abrir = !dd.classList.contains("on");
+    fechaDD();
+    if (abrir) { dd.classList.add("on"); bt.setAttribute("aria-expanded", "true"); const l = dd.querySelector(".dd-lista"); l.hidden = false; const s = l.querySelector("[aria-selected=true]"); if (s) s.scrollIntoView({ block: "nearest" }); }
+    return;
+  }
+  if (!(e.target.closest && e.target.closest(".dd-lista"))) fechaDD();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechaDD(); });
 
 /* ---------- ficha do lugar ---------- */
 function diasDoLugar(id) { return G.DIAS.filter(d => [...d.s, ...(d.s2 || []), ...(d.x || [])].includes(id)).map(d => "Dia " + d.n + " (" + d.lbl + ")" + (![...d.s, ...(d.s2 || [])].includes(id) ? ", extra" : "")); }
